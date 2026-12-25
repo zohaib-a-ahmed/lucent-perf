@@ -29,11 +29,11 @@ def sleep_until(moment):
 
 
 def measure(seconds, act=lambda start: None):
-    before, started = snapshot(), time.time()
+    before = snapshot()
     start = time.perf_counter()
     act(start)
     sleep_until(start + seconds)
-    return {**cost(before, snapshot()), "started": started}
+    return cost(before, snapshot())
 
 
 def idle(dock):

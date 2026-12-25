@@ -32,12 +32,6 @@ SETTINGS = {"hasCompletedSetup": True, "language": "en", "launchAtLogin": False}
 UNSAVED = {"schema": 11}
 
 
-def frames_between(log, start, end):
-    """How many frames the app's timing log has between two moments, in seconds since 1970."""
-    times = (int(line.split(" ", 1)[0]) / 1000 for line in log.splitlines() if " render " in line)
-    return sum(start <= at < end for at in times)
-
-
 class LaunchError(Exception):
     """This launch did not work; the message says why."""
 
@@ -98,11 +92,12 @@ class Launch:
         except FileNotFoundError:
             return ""
 
-    def frame_log(self):
+    def frames(self):
+        """How many frames the app has logged so far."""
         try:
-            return (self.profile / "Roaming/lucent-obsidian/perf.log").read_text("utf-8", "replace")
+            return (self.profile / "Roaming/lucent-obsidian/perf.log").read_text("utf-8", "replace").count(" render ")
         except FileNotFoundError:
-            return ""
+            return 0
 
     def check_alive(self):
         if self.process.poll() is not None:
@@ -213,11 +208,11 @@ def one_run(side, repeat, folder, template, scenarios, count_frames):
             time.sleep(SETTLE)
             for name, scene in scenes.SCENES.items():
                 if name in scenarios:
+                    earlier = launch.frames()
                     result = scene(dock)
                     launch.check_alive()
                     if count_frames:
-                        frames = frames_between(launch.frame_log(), result["started"], result["started"] + result["seconds"])
-                        result["metrics"]["frames_per_min"] = frames * 60 / result["seconds"]
+                        result["metrics"]["frames_per_min"] = (launch.frames() - earlier) * 60 / result["seconds"]
                     run["scenarios"][name] = result
                     time.sleep(scenes.PAUSE)
     except (LaunchError, scenes.SceneError) as error:
