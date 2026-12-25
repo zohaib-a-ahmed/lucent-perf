@@ -17,6 +17,7 @@ PAUSE = 3  # seconds after a scenario, so that its end does not leak into the ne
 
 SWEEP_START, SWEEP_END, SWEEP_STEP = 0.75, 12.75, 0.015  # seconds
 BAR_MIDDLE = 52  # from the bottom of the bar's window to the middle of the bar, at 100 % scaling
+ABOVE_BAR = 120  # pixels; Lucent looks for the pointer more often within 240 of the window
 
 
 class SceneError(Exception):
@@ -110,4 +111,13 @@ def hover(dock):
     return result
 
 
-SCENES = {"idle": idle, "windows": windows, "fullscreen": fullscreen, "hover": hover, "game": game}
+def near(dock):
+    """The pointer lies still a little above the bar's window, as it does while someone reads."""
+    rect = win.window_rect(dock)
+    win.move_pointer((rect.left + rect.right) // 2, rect.top - ABOVE_BAR)
+    result = measure(30)
+    win.park_pointer()
+    return result
+
+
+SCENES = {"idle": idle, "windows": windows, "fullscreen": fullscreen, "hover": hover, "game": game, "near": near}

@@ -1,4 +1,5 @@
 """Renders one result file as text for the console or as Markdown."""
+import json
 import re
 from statistics import median
 
@@ -48,10 +49,12 @@ def _heading(result):
     where = "a GitHub runner" if machine["where"] == "github" else "a local machine"
     graphics = ", ".join(machine["gpu"]) or "none"
     failed = [f"{run['side']} {run['repeat']}" for run in result["runs"] if "error" in run]
+    changed = ", ".join(f"{name} = {json.dumps(value)}" for name, value in result["config"].get("settings", {}).items())
     return [
         f"Base {_side(sides['base'])} against head {_side(sides['head'])}, {result['config']['repeats']} runs each.",
         f"Measured on {where}: {machine['os']}, {machine['cpu']}, {machine['logical_cpus']} logical CPUs, "
         f"{number(machine['ram_gb'])} GB memory, graphics: {graphics}, screen {machine['screen']}.",
+        *([f"Lucent's settings differ from a new installation: {changed}."] if changed else []),
         *([f"Incomplete: these runs failed: {', '.join(failed)}."] if failed else []),
     ]
 

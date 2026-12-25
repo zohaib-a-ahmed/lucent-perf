@@ -116,8 +116,9 @@ def contents(profile):
     return names
 
 
-def make_template(side, attempt, folder):
-    """(profile, contents, version): a profile the app made itself, with the setup guide marked as done."""
+def make_template(side, attempt, folder, extra):
+    """(profile, contents, version): a profile the app made itself, with the setup guide marked as done and the
+    `extra` settings."""
     template = WORK / f"template-{side}-{attempt}"
     with Launch(folder, template) as launch:
         try:
@@ -129,7 +130,7 @@ def make_template(side, attempt, folder):
             raise
     with closing(sqlite3.connect(template / "Roaming/lucent-obsidian/lucent.db")) as db:
         row = db.execute("SELECT value FROM kv WHERE key = 'settings'").fetchone()
-        settings = {**(json.loads(row[0]) if row else UNSAVED), **SETTINGS}
+        settings = {**(json.loads(row[0]) if row else UNSAVED), **SETTINGS, **extra}
         db.execute("INSERT OR REPLACE INTO kv (key, value, updated_at) VALUES ('settings', ?, 0)", (json.dumps(settings),))
         db.commit()
     version = started_version(launch.log())
@@ -144,7 +145,7 @@ def settled(earlier, latest, same_build):
     return earlier == latest and (not same_build or latest["base"] == latest["head"])
 
 
-def make_templates(folders, same_build):
+def make_templates(folders, same_build, extra):
     """{side: (profile, version)}.
 
     Programs that start with Windows are still appearing during the first launches. A profile made before one of them
@@ -153,7 +154,7 @@ def make_templates(folders, same_build):
     """
     earlier = None
     for attempt in range(1, TEMPLATE_ATTEMPTS + 1):
-        made = {side: make_template(side, attempt, folders[side]) for side in SIDES}
+        made = {side: make_template(side, attempt, folders[side], extra) for side in SIDES}
         latest = {side: made[side][1] for side in SIDES}
         for side in SIDES:
             print(f"profile {attempt} {side}: {', '.join(sorted(latest[side]))}")
@@ -215,6 +216,7 @@ def main(args):
     scenarios = args.scenarios.split(",")
     if unknown := set(scenarios) - set(SCENARIOS):
         raise SystemExit(f"unknown scenarios: {', '.join(sorted(unknown))}")
+    extra = json.loads(args.settings)
     folders = {"base": Path(args.base).resolve(), "head": Path(args.head).resolve()}
     win.use_real_pixels()
     snapshot()  # the first one loads Windows' counter library
@@ -225,11 +227,12 @@ def main(args):
         "when": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "machine": win.machine(),
         "sides": {},
-        "config": {"scenarios": [name for name in SCENARIOS if name in scenarios], "repeats": args.repeats},
+        "config": {"scenarios": [name for name in SCENARIOS if name in scenarios], "repeats": args.repeats,
+                   "settings": extra},
         "runs": [],
     }
     print(json.dumps(result["machine"]))
-    templates = make_templates(folders, bool(args.sha_base) and args.sha_base == args.sha_head)
+    templates = make_templates(folders, bool(args.sha_base) and args.sha_base == args.sha_head, extra)
     for side in SIDES:
         result["sides"][side] = {"label": getattr(args, f"label_{side}"), "sha": getattr(args, f"sha_{side}"),
                                  "version": templates[side][1]}

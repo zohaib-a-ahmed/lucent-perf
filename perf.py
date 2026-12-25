@@ -5,7 +5,7 @@ import sys
 import time
 from pathlib import Path
 
-SCENARIOS = "startup,idle,windows,fullscreen,hover,game"
+SCENARIOS = "startup,idle,windows,fullscreen,hover,game,near"
 REPO_URL = "https://github.com/zohaib-a-ahmed/lucent-perf"
 
 
@@ -80,6 +80,7 @@ def parse(argv=None):
     def measurement(sub):
         sub.add_argument("--scenarios", default=SCENARIOS, help="comma-separated (default: all)")
         sub.add_argument("--repeats", type=int, default=5, help="runs per side (default: 5)")
+        sub.add_argument("--settings", default="{}", metavar="JSON", help='Lucent settings, such as {"autoHideDock": true}')
 
     sub = command(run, "measure two builds; only on a machine where no other Lucent runs")
     sub.add_argument("--base", required=True, metavar="DIR", help="folder with the base lucent-obsidian.exe")
