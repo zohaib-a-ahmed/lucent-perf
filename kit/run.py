@@ -157,7 +157,6 @@ def make_templates(folders, same_build):
         latest = {side: made[side][1] for side in SIDES}
         for side in SIDES:
             print(f"profile {attempt} {side}: {', '.join(sorted(latest[side]))}")
-            print("TRAY", re.findall(r'"id":"([^"]+)"', (made[side][0] / "Roaming/lucent-obsidian/tray-icons.json").read_text("utf-8")) if (made[side][0] / "Roaming/lucent-obsidian/tray-icons.json").exists() else None)
         if settled(earlier, latest, same_build):
             return {side: (made[side][0], made[side][2]) for side in SIDES}
         earlier = latest
