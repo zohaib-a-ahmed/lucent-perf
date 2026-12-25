@@ -124,11 +124,11 @@ def _runs():
         _output("gh", "run", "list", "-R", LAB, "--workflow", WORKFLOW, "--json", "databaseId", "--limit", "5"))]
 
 
-def start(base, head, scenarios, repeats, extra):
+def start(base, head, scenarios, repeats, extra, frames):
     """Starts the workflow and returns the id of its run."""
     earlier = max(_runs(), default=0)
     fields = {"base_repo": base.repo, "base_ref": base.ref, "head_repo": head.repo, "head_ref": head.ref,
-              "scenarios": scenarios, "repeats": repeats, "settings": extra}
+              "scenarios": scenarios, "repeats": repeats, "settings": extra, "frames": str(frames).lower()}
     answer = _output("gh", "workflow", "run", WORKFLOW, "-R", LAB,
                      *(part for name, value in fields.items() for part in ("-f", f"{name}={value}")))
     if match := re.search(r"/actions/runs/(\d+)", answer):
@@ -177,7 +177,7 @@ def main(args):
     for side in {head, base}:  # both have been checked before anything is pushed
         if side.sha:
             push(cfg, side)
-    run_id = start(base, head, args.scenarios, args.repeats, args.settings)
+    run_id = start(base, head, args.scenarios, args.repeats, args.settings, args.frames)
     print(f"Base {base.repo} {base.ref}\nHead {head.repo} {head.ref}\n"
           f"Run  https://github.com/{LAB}/actions/runs/{run_id}")
     if args.no_wait:

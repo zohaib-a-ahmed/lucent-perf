@@ -25,6 +25,10 @@ on:
       settings:
         description: Lucent settings that differ from a new installation, as JSON
         default: "{}"
+      frames:
+        description: Also count the frames Lucent draws
+        type: boolean
+        default: false
       run_tests:
         description: Also run Lucent's own tests on the changed version
         type: boolean
@@ -127,10 +131,11 @@ jobs:
           SCENARIOS: ${{ inputs.scenarios }}
           REPEATS: ${{ inputs.repeats }}
           SETTINGS: ${{ inputs.settings }}
+          FRAMES: ${{ inputs.frames && '--frames' || '' }}
           BASE_REF: ${{ inputs.base_ref }}
           HEAD_REF: ${{ inputs.head_ref }}
         run: |
-          python perf.py run --base base --head head --scenarios "$SCENARIOS" --repeats "$REPEATS" --settings "$SETTINGS" \
+          python perf.py run --base base --head head --scenarios "$SCENARIOS" --repeats "$REPEATS" --settings "$SETTINGS" $FRAMES \
             --out results.json --summary summary.md \
             --label-base "$BASE_REF" --label-head "$HEAD_REF" \
             --sha-base "$(cat base/sha.txt)" --sha-head "$(cat head/sha.txt)"

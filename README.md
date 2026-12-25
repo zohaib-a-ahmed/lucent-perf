@@ -24,7 +24,7 @@ You need Windows, Python 3.13 or newer, `git`, and [`gh`](https://cli.github.com
 | --- | --- |
 | `python perf.py probe [--seconds 30] [--json FILE]` | Reads what the running Lucent costs. Changes nothing. |
 | `python perf.py new NAME` | Makes a branch and a folder for an experiment. |
-| `python perf.py ci --head REF [--base REF] [--name T] [--scenarios a,b] [--repeats N] [--settings JSON] [--no-wait]` | Measures on GitHub, waits, saves the result and shows it. |
+| `python perf.py ci --head REF [--base REF] [--name T] [--scenarios a,b] [--repeats N] [--settings JSON] [--frames] [--no-wait]` | Measures on GitHub, waits, saves the result and shows it. |
 | `python perf.py ci --fetch RUN_ID [--name T]` | Fetches the result of an earlier run. |
 | `python perf.py compare RESULT.json` | Shows the tables of a result file. |
 | `python perf.py report RESULT.json` | Prints the tables as Markdown for a pull request. |
@@ -72,7 +72,8 @@ with a fresh profile and goes through these scenarios:
 | `on` | Nothing, with the pointer lying still on the bar. | 30 s |
 
 Lucent runs with the settings of a new installation. `--settings '{"autoHideDock": true}'` measures it with others.
-The names are the keys Lucent uses in its own database.
+The names are the keys Lucent uses in its own database. `--frames` also counts how often Lucent draws. Lucent only
+logs frames that take longer than 4 ms, which on GitHub's machines should be all of them.
 
 Base and head run in turn on the same machine, five times each by default. The order alternates: base first, then head
 first. This way a slow phase of the machine affects both sides.
