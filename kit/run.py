@@ -137,6 +137,7 @@ def measure_startup(launch):
         "dock_visible_ms": visible_ms,
         "cpu_ms": result["metrics"]["cpu_ms_per_min"] * result["seconds"] / 60,
         "private_mb": result["metrics"]["private_mb"],
+        "handles": result["metrics"]["handles"],
     }}
 
 
@@ -190,16 +191,6 @@ def main(args):
         templates[side], version = make_template(side, folders[side])
         result["sides"][side] = {"label": getattr(args, f"label_{side}"), "sha": getattr(args, f"sha_{side}"),
                                  "version": version}
-    inventory = {}
-    for side in SIDES:
-        t = templates[side]
-        inventory[side] = {str(f.relative_to(t)): f.stat().st_size for f in t.rglob("*") if f.is_file()}
-        with closing(sqlite3.connect(t / "Roaming/lucent-obsidian/lucent.db")) as db:
-            inventory[side].update({"kv " + k: v for k, v in db.execute("SELECT key, value FROM kv")})
-        print(side, len(inventory[side]), "entries")
-    for key in sorted(set(inventory["base"]) | set(inventory["head"])):
-        a, b = (str(inventory[side].get(key)) for side in SIDES)
-        print("DIFF" if a != b else "SAME", key, a[:1500], "|||", b[:1500] if a != b else "")
     for repeat, side in launch_order(args.repeats):
         run = one_run(side, repeat, folders[side], templates[side], scenarios)
         result["runs"].append(run)
