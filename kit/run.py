@@ -105,14 +105,14 @@ class Launch:
 
 
 def contents(profile):
-    """What the app has put into a profile, without the values: file names, database keys and remembered tray icons."""
+    """What the app has put into a profile, without the values: file names and database keys.
+
+    Which tray icons it remembers is left out: Windows shows and removes some of its own all the time.
+    """
     data = profile / "Roaming/lucent-obsidian"
     names = {str(file.relative_to(data)) for file in data.rglob("*") if file.is_file()}
     with closing(sqlite3.connect(data / "lucent.db")) as db:
         names |= {f"kv {key}" for key, in db.execute("SELECT key FROM kv")}
-    icons = data / "tray-icons.json"
-    if icons.exists():
-        names |= {f"tray {icon['id']}" for icon in json.loads(icons.read_text("utf-8"))}
     return names
 
 
@@ -157,6 +157,7 @@ def make_templates(folders, same_build):
         latest = {side: made[side][1] for side in SIDES}
         for side in SIDES:
             print(f"profile {attempt} {side}: {', '.join(sorted(latest[side]))}")
+            print("TRAY", re.findall(r'"id":"([^"]+)"', (made[side][0] / "Roaming/lucent-obsidian/tray-icons.json").read_text("utf-8")) if (made[side][0] / "Roaming/lucent-obsidian/tray-icons.json").exists() else None)
         if settled(earlier, latest, same_build):
             return {side: (made[side][0], made[side][2]) for side in SIDES}
         earlier = latest
@@ -233,6 +234,8 @@ def main(args):
     for side in SIDES:
         result["sides"][side] = {"label": getattr(args, f"label_{side}"), "sha": getattr(args, f"sha_{side}"),
                                  "version": templates[side][1]}
+    for name in ("icon_cache_128_cut/313e69dd3bcd04ac.png", "tray-icons.json"):
+        (templates["base"][0] / "Roaming/lucent-obsidian" / name).unlink()
     for repeat, side in launch_order(args.repeats):
         run = one_run(side, repeat, folders[side], templates[side][0], scenarios)
         result["runs"].append(run)
