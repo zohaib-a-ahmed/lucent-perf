@@ -53,7 +53,9 @@ class Launch:
     """One running copy of the app with a profile folder of its own. Leaving the `with` block closes it."""
 
     def __init__(self, folder, profile):
-        self.folder, self.exe, self.profile = folder, folder / EXE, profile
+        self.folder, self.exe, self.profile = WORK / "app", WORK / "app" / EXE, profile
+        self.folder.mkdir(parents=True, exist_ok=True)
+        shutil.copy(folder / EXE, self.exe)
         self.env = {**os.environ, "APPDATA": str(profile / "Roaming"), "LOCALAPPDATA": str(profile / "Local")}
         self.leftovers = 0
 
