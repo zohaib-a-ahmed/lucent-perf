@@ -1,0 +1,145 @@
+name: measure
+run-name: measure ${{ inputs.base_ref }} -> ${{ inputs.head_ref }}
+on:
+  workflow_dispatch:
+    inputs:
+      base_repo:
+        description: Repository of the version to compare against
+        default: Ayoub-Yone/Lucent-Obsidian
+      base_ref:
+        description: Branch, tag, commit or refs/pull/N/head
+        default: main
+      head_repo:
+        description: Repository of the changed version
+        default: zohaib-a-ahmed/Lucent-Obsidian
+      head_ref:
+        description: Branch, tag, commit or refs/pull/N/head
+        required: true
+      scenarios:
+        description: Which scenarios, separated by commas
+        default: startup,idle,windows,fullscreen,hover
+      repeats:
+        description: Launches per version
+        type: number
+        default: 5
+      run_tests:
+        description: Also run Lucent's own tests on the changed version
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  build:
+    name: build ${{ matrix.side }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        side: [base, head]
+    env:
+      REPO: ${{ matrix.side == 'base' && inputs.base_repo || inputs.head_repo }}
+      REF: ${{ matrix.side == 'base' && inputs.base_ref || inputs.head_ref }}
+    steps:
+      - name: Find the commit
+        id: commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # The API does not know refs/pull/N/head. For an annotated tag, ref^{} is the commit and is listed last.
+        run: |
+          case "$REF" in
+            refs/*) sha=$(git ls-remote "https://github.com/$REPO" "$REF" "$REF^{}" | tail -n 1 | cut -f 1) ;;
+            *) sha=$(gh api "repos/$REPO/commits/$REF" --jq .sha) ;;
+          esac
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::$REPO has no $REF"; exit 1; }
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "$REPO $REF is $sha"
+      - uses: dtolnay/rust-toolchain@stable
+        id: rust
+      # The compiler is part of the key, so both versions are always built by the same one.
+      - uses: actions/cache@v4
+        id: exe
+        with:
+          path: exe/lucent-obsidian.exe
+          key: lucent-obsidian-${{ steps.commit.outputs.sha }}-${{ steps.rust.outputs.cachekey }}
+      - if: steps.exe.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.REPO }}
+          ref: ${{ steps.commit.outputs.sha }}
+          persist-credentials: false
+      - if: steps.exe.outputs.cache-hit != 'true'
+        uses: swatinem/rust-cache@v2
+        with: { cache-directories: C:/BuildCache/lucent-optimized, cache-on-failure: true }
+      - if: steps.exe.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          cargo build --release -p lucent-app
+          mkdir -p exe
+          cp C:/BuildCache/lucent-optimized/release/lucent-obsidian.exe exe/
+      - shell: bash
+        run: echo "${{ steps.commit.outputs.sha }}" > exe/sha.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.side }}
+          path: exe
+          if-no-files-found: error
+
+  test:
+    if: ${{ inputs.run_tests }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      REPO: ${{ inputs.head_repo }}
+      REF: ${{ inputs.head_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.REPO }}
+          ref: ${{ env.REF }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with: { cache-directories: C:/BuildCache/lucent-optimized, cache-on-failure: true }
+      # Windows Server lists no Control Panel in its AppsFolder.
+      - run: cargo test --workspace --exclude glyphon -- --skip control_panel_is_in_the_index
+
+  measure:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with: { name: base, path: base }
+      - uses: actions/download-artifact@v4
+        with: { name: head, path: head }
+      - name: Measure
+        shell: bash
+        env:
+          PYTHONUNBUFFERED: "1"
+          SCENARIOS: ${{ inputs.scenarios }}
+          REPEATS: ${{ inputs.repeats }}
+          BASE_REF: ${{ inputs.base_ref }}
+          HEAD_REF: ${{ inputs.head_ref }}
+        run: |
+          python -m kit.run --base base --head head --scenarios "$SCENARIOS" --repeats "$REPEATS" \
+            --out results.json --summary summary.md \
+            --label-base "$BASE_REF" --label-head "$HEAD_REF" \
+            --sha-base "$(cat base/sha.txt)" --sha-head "$(cat head/sha.txt)"
+      - if: ${{ !cancelled() }}
+        shell: bash
+        run: if [ -f summary.md ]; then cat summary.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results.json
+      - if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: work/logs

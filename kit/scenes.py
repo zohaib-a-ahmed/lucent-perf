@@ -1,0 +1,88 @@
+"""The scripted scenarios. Every launch gets the same calls at the same moments."""
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from kit import win
+from kit.sample import cost, snapshot
+
+PAUSE = 3  # seconds after a scenario, so that its end does not leak into the next one
+
+SWEEP_START, SWEEP_END, SWEEP_STEP = 0.75, 12.75, 0.015  # seconds
+BAR_MIDDLE = 52  # from the bottom of the bar's window to the middle of the bar, at 100 % scaling
+
+
+class SceneError(Exception):
+    """The scenario did not happen as written, so its numbers would mean nothing."""
+
+
+def sleep_until(moment):
+    time.sleep(max(0, moment - time.perf_counter()))
+
+
+def measure(seconds, act=lambda start: None):
+    before = snapshot()
+    start = time.perf_counter()
+    act(start)
+    sleep_until(start + seconds)
+    return cost(before, snapshot())
+
+
+def idle(dock):
+    return measure(60)
+
+
+def with_dummy(timeline, seconds):
+    """Measures while `kit/dummy.py` acts out that timeline."""
+    with subprocess.Popen([sys.executable, "-m", "kit.dummy", timeline], cwd=Path(__file__).parent.parent, text=True,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          creationflags=subprocess.CREATE_NO_WINDOW) as dummy:
+        if dummy.stdout.readline().strip() != "ready":
+            raise SceneError("the test windows did not start")
+
+        def go(start):
+            dummy.stdin.write("go\n")
+            dummy.stdin.flush()
+
+        result = measure(seconds, go)
+        refused = dummy.stdout.readline().strip()
+    if refused != "0":
+        raise SceneError(f"Windows refused to bring a test window to the front {refused or 'and it stopped'} times")
+    return result
+
+
+def windows(dock):
+    return with_dummy("windows", 30)
+
+
+def fullscreen(dock):
+    return with_dummy("fullscreen", 30)
+
+
+def hover(dock):
+    rect, (_, height) = win.window_rect(dock), win.screen_size()
+    y = rect.bottom - round(BAR_MIDDLE * win.window_scale(dock))
+    left, right = rect.left, rect.right - 1
+    steps = round((SWEEP_END - SWEEP_START) / SWEEP_STEP)
+    over = []
+
+    def sweep(start):
+        win.move_pointer((left + right) // 2, height - 1)  # the bar hides itself; the screen edge brings it back
+        for i in range(steps + 1):
+            sleep_until(start + SWEEP_START + i * SWEEP_STEP)
+            there = 1 - abs(2 * i / steps - 1)  # 0 at the left end, 1 at the right end, back to 0
+            x = round(left + (right - left) * there)
+            win.move_pointer(x, y)
+            if win.takes_the_pointer(dock):
+                over.append(x)
+        win.park_pointer()
+
+    result = measure(15, sweep)
+    print("hover", y, len(over), steps, over and (min(over), max(over)))
+    if not over:
+        raise SceneError("the pointer never touched the bar")
+    return result
+
+
+SCENES = {"idle": idle, "windows": windows, "fullscreen": fullscreen, "hover": hover}

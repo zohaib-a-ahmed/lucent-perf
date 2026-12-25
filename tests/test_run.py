@@ -1,0 +1,35 @@
+import unittest
+from collections import Counter
+
+from kit.run import first_frame_ms, launch_order, started_version
+
+LOG = """\
+2026-12-25 04:00:00 pid=4242 lucent-obsidian: started 3.0.29
+2026-12-25 04:00:01 pid=4242 lucent-obsidian: startup login_to_process_ms=812345 process_to_first_frame_ms=642
+2026-12-25 04:03:00 pid=4242 lucent-obsidian: run loop exit
+"""
+
+
+class LaunchOrder(unittest.TestCase):
+    def test_sides_alternate_who_goes_first(self):
+        self.assertEqual(launch_order(3), [(1, "base"), (1, "head"), (2, "head"), (2, "base"), (3, "base"), (3, "head")])
+
+    def test_every_side_runs_once_per_repeat(self):
+        counts = Counter(launch_order(6))
+        self.assertEqual(len(counts), 12)
+        self.assertEqual(set(counts.values()), {1})
+
+
+class ExitLog(unittest.TestCase):
+    def test_reads_version_and_first_frame(self):
+        self.assertEqual(started_version(LOG), "3.0.29")
+        self.assertEqual(first_frame_ms(LOG), 642)  # not the login time beside it
+
+    def test_missing_or_unknown_values_are_none(self):
+        self.assertIsNone(started_version(""))
+        self.assertIsNone(first_frame_ms(""))
+        self.assertIsNone(first_frame_ms(LOG.replace("=642", "=n/a")))
+
+
+if __name__ == "__main__":
+    unittest.main()
