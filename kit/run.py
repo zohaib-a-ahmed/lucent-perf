@@ -233,8 +233,6 @@ def main(args):
     for side in SIDES:
         result["sides"][side] = {"label": getattr(args, f"label_{side}"), "sha": getattr(args, f"sha_{side}"),
                                  "version": templates[side][1]}
-    for name in ("icon_cache_128_cut/313e69dd3bcd04ac.png", "tray-icons.json"):
-        (templates["base"][0] / "Roaming/lucent-obsidian" / name).unlink()
     for repeat, side in launch_order(args.repeats):
         run = one_run(side, repeat, folders[side], templates[side][0], scenarios)
         result["runs"].append(run)
