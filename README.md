@@ -99,7 +99,10 @@ At startup: 11 % for the first frame, 11 % for CPU time.
 
 A change inside one small process is easier to see in that process's own rows than in the totals.
 
-Four A/A runs in a row had no wrong verdict. One can still happen: repeat a run whose verdict surprises you, or use
+The `game` scenario has one A/A run, with seven repeats. Its wake-ups moved by 4 % and its CPU time by 2 %, but single
+runs of the same version were up to 60 % apart in CPU time, so only a large change gets a verdict there.
+
+Five A/A runs in a row had no wrong verdict. One can still happen: repeat a run whose verdict surprises you, or use
 `--repeats 7`.
 
 ## How to read a table
@@ -122,7 +125,7 @@ Four A/A runs in a row had no wrong verdict. One can still happen: repeat a run 
 - GitHub's machines have no graphics card. Windows draws with the processor there, so drawing costs CPU time, and the
   graphics rows count that software drawing. `probe` shows a real card's numbers on a PC that has one.
 - Numbers from different runs are not comparable, because GitHub's machines differ. Compare only inside one result file.
-- A run with five repeats of all scenarios takes about 40 minutes: up to 12 for a build that is not cached, and 30 for
+- A run with five repeats of all scenarios takes about 45 minutes: up to 12 for a build that is not cached, and 36 for
   the measurement.
 - The scenarios use a small screen and a fresh profile. A real setup costs more or less than that.
 
