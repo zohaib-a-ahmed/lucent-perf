@@ -26,6 +26,9 @@ QUIT_TIMEOUT = 30
 
 WORK = Path(__file__).resolve().parent.parent / "tmp" / "run"  # emptied at every start
 SETTINGS = {"hasCompletedSetup": True, "language": "en", "launchAtLogin": False}
+# Up to 3.0.28 the app saves no settings on its first start. The number says they are not from an older version, so the
+# app upgrades nothing and fills in its own defaults.
+UNSAVED = {"schema": 11}
 
 
 class LaunchError(Exception):
@@ -113,8 +116,9 @@ def make_template(side, folder):
             save_logs(f"{side}-first", template)
             raise
     with closing(sqlite3.connect(template / "Roaming/lucent-obsidian/lucent.db")) as db:
-        settings = json.loads(db.execute("SELECT value FROM kv WHERE key = 'settings'").fetchone()[0])
-        db.execute("UPDATE kv SET value = ? WHERE key = 'settings'", (json.dumps({**settings, **SETTINGS}),))
+        row = db.execute("SELECT value FROM kv WHERE key = 'settings'").fetchone()
+        settings = {**(json.loads(row[0]) if row else UNSAVED), **SETTINGS}
+        db.execute("INSERT OR REPLACE INTO kv (key, value, updated_at) VALUES ('settings', ?, 0)", (json.dumps(settings),))
         db.commit()
     version = started_version(launch.log())
     (template / "Roaming/lucent/exit.log").unlink()
