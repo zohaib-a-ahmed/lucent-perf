@@ -13,6 +13,8 @@ NAMES = {
     "processes": "Processes",
     "gpu_ms_per_min": "Graphics time (ms/min)",
     "gpu_mb": "Graphics memory (MB)",
+    "mouse_us": "A mouse movement (µs)",
+    "mouse_slow_us": "The slowest 1 % take over (µs)",
     "first_frame_ms": "First frame (ms)",
     "dock_visible_ms": "Dock visible (ms)",
     "cpu_ms": "CPU time (ms)",

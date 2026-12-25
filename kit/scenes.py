@@ -1,6 +1,7 @@
 """The scripted scenarios. Every launch gets the same calls at the same moments."""
 import os
 import shutil
+import statistics
 import subprocess
 import sys
 import time
@@ -18,6 +19,7 @@ PAUSE = 3  # seconds after a scenario, so that its end does not leak into the ne
 SWEEP_START, SWEEP_END, SWEEP_STEP = 0.75, 12.75, 0.015  # seconds
 BAR_MIDDLE = 52  # from the bottom of the bar's window to the middle of the bar, at 100 % scaling
 ABOVE_BAR = 120  # pixels; Lucent looks for the pointer more often within 240 of the window
+AIM_END, AIM_STEP = 29.0, 0.002  # seconds; many gaming mice report every 1 or 2 ms
 
 
 class SceneError(Exception):
@@ -40,8 +42,9 @@ def idle(dock):
     return measure(60)
 
 
-def with_dummy(timeline, seconds, program=sys.executable, at_the_end=lambda: None):
-    """Measures while `kit/dummy.py` acts out that timeline. `at_the_end` runs while its last window is still there."""
+def with_dummy(timeline, seconds, program=sys.executable, during=lambda start: None, at_the_end=lambda: None):
+    """Measures while `kit/dummy.py` acts out that timeline and `during` runs. `at_the_end` runs while its last window
+    is still there."""
     with subprocess.Popen([program, "-m", "kit.dummy", timeline], cwd=ROOT, text=True,
                           env={**os.environ, "PYTHONHOME": sys.base_prefix},  # a copied Python finds its library by it
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -52,6 +55,7 @@ def with_dummy(timeline, seconds, program=sys.executable, at_the_end=lambda: Non
         def go(start):
             dummy.stdin.write("go\n")
             dummy.stdin.flush()
+            during(start)
 
         result = measure(seconds, go)
         at_the_end()
@@ -80,12 +84,37 @@ def game_program():
     return GAME
 
 
-def game(dock):
+def game(dock, during=lambda start: None):
     def check():
         if not win.in_game_mode(dock):
             raise SceneError("Lucent did not take the test program for a game")
 
-    return with_dummy("fullscreen", 30, game_program(), check)
+    return with_dummy("fullscreen", 30, game_program(), during, check)
+
+
+def aim(dock):
+    """A game with a mouse that moves all the time. Windows hands a movement on once every program that listens to the
+    mouse has answered, so the time it takes is the delay they cause."""
+    width, height = win.screen_size()
+    took = []
+
+    def shake(start):
+        win.move_pointer(width // 2, height // 2)
+        step = 0
+        while (at := start + step * AIM_STEP) < start + AIM_END:
+            sleep_until(at)
+            before = time.perf_counter()
+            win.nudge_mouse(4 if step % 100 < 50 else -4, 0)  # to the right and back, over and over
+            took.append((time.perf_counter() - before) * 1e6)
+            step += 1
+            if step == 50 and win.pointer()[0] == width // 2:
+                raise SceneError("the mouse did not move")
+
+    result = game(dock, shake)
+    win.park_pointer()
+    result["metrics"]["mouse_us"] = statistics.median(took)
+    result["metrics"]["mouse_slow_us"] = statistics.quantiles(took, n=100)[98]
+    return result
 
 
 def hover(dock):
@@ -146,4 +175,4 @@ def on(dock):
 
 
 SCENES = {"idle": idle, "windows": windows, "fullscreen": fullscreen, "hover": hover, "game": game, "near": near,
-          "low": low, "on": on}
+          "low": low, "on": on, "aim": aim}

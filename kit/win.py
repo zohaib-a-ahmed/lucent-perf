@@ -11,6 +11,7 @@ kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 GWL_EXSTYLE = -20
 WS_EX_TRANSPARENT = 0x20
 SM_CXSCREEN, SM_CYSCREEN = 0, 1
+MOUSEEVENTF_MOVE = 0x0001
 PER_MONITOR_AWARE_V2 = -4
 PROCESS_TERMINATE = 0x0001
 PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
@@ -40,6 +41,8 @@ declare(user32.GetWindowLongPtrW, ctypes.c_ssize_t, w.HWND, ctypes.c_int)
 declare(user32.GetDpiForWindow, w.UINT, w.HWND)
 declare(user32.GetWindowThreadProcessId, w.DWORD, w.HWND, ctypes.POINTER(w.DWORD))
 declare(user32.SetCursorPos, w.BOOL, ctypes.c_int, ctypes.c_int)
+declare(user32.GetCursorPos, w.BOOL, ctypes.POINTER(w.POINT))
+declare(user32.mouse_event, None, w.DWORD, ctypes.c_int, ctypes.c_int, w.DWORD, ctypes.c_size_t)
 declare(user32.GetSystemMetrics, ctypes.c_int, ctypes.c_int)
 declare(user32.SetProcessDpiAwarenessContext, w.BOOL, ctypes.c_void_p)
 declare(user32.EnumDisplayDevicesW, w.BOOL, w.LPCWSTR, w.DWORD, ctypes.POINTER(DISPLAY_DEVICE), w.DWORD)
@@ -101,6 +104,18 @@ def screen_size():
 def move_pointer(x, y):
     if not user32.SetCursorPos(x, y):
         raise ctypes.WinError(ctypes.get_last_error())
+
+
+def pointer():
+    point = w.POINT()
+    if not user32.GetCursorPos(ctypes.byref(point)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return point.x, point.y
+
+
+def nudge_mouse(dx, dy):
+    """A movement as a real mouse makes it. Programs that listen to the mouse hear it, unlike `move_pointer`."""
+    user32.mouse_event(MOUSEEVENTF_MOVE, dx, dy, 0, 0)
 
 
 def park_pointer():
