@@ -1,6 +1,6 @@
 import unittest
 
-from kit import table
+from kit import sample, table
 from kit.stats import summarize
 
 
@@ -46,6 +46,33 @@ class Verdict(unittest.TestCase):
 
     def test_missing_counters_give_no_row(self):
         self.assertEqual(summarize(runs([None] * 3, [None] * 3, "gpu_mb")), {"idle": {}})
+
+
+class Processes(unittest.TestCase):
+    def runs(self, base, head):
+        """Three runs per side; `base` and `head` are the wake-ups of each process."""
+        all_runs = runs([6400, 6000, 6800], [6000, 6400, 6700], "wakeups_per_min")
+        for run in all_runs:
+            run["scenarios"]["idle"]["by_process"] = {
+                name: {"wakeups_per_min": value} for name, value in (base if run["side"] == "base" else head).items()}
+        return all_runs
+
+    def test_a_change_in_one_process_shows_although_the_total_hides_it(self):
+        all_runs = self.runs({"dock": 5900, "guardian": 420}, {"dock": 5900, "guardian": 2})
+        rows = summarize(all_runs)["idle"]
+        self.assertEqual({name: row["verdict"] for name, row in rows.items()},
+                         {"wakeups_per_min": "same", "dock: wakeups_per_min": "same", "guardian: wakeups_per_min": "better"})
+        for render in (table.markdown, table.console):
+            self.assertIn("Guardian: wake-ups (/min)", render(result(all_runs)))
+
+    def test_a_process_missing_on_one_side_gives_no_row(self):
+        rows = summarize(self.runs({"dock": 5900, "guardian": 420}, {"dock": 5900}))["idle"]
+        self.assertEqual(list(rows), ["wakeups_per_min", "dock: wakeups_per_min"])
+
+    def test_processes_are_told_apart_by_their_command_line(self):
+        exe = r'"C:\Program Files\lucent\lucent-obsidian.exe"'
+        self.assertEqual([sample.role(line) for line in (exe, f"{exe} --lucent-guardian 12", f"{exe} --lucent-winkey 1 2", None)],
+                         ["dock", "guardian", "key helper", "other"])
 
 
 def result(all_runs):

@@ -14,7 +14,13 @@ UNNAMED = "(unnamed)"
 MB = 2**20
 TICKS_PER_MS = 10_000  # Windows counts time in units of 100 ns
 
+# The app's helper processes run the same program and differ in their command line.
+HELPERS = {"--lucent-guardian": "guardian", "--lucent-winkey": "key helper"}
+ROLES = ("dock", *HELPERS.values(), "other")
+
 SYSTEM_PROCESS_INFORMATION = 5
+PROCESS_COMMAND_LINE_INFORMATION = 60
+PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
 STATUS_INFO_LENGTH_MISMATCH = 0xC0000004
 THREAD_QUERY_LIMITED_INFORMATION = 0x0800
 PDH_MORE_DATA = 0x800007D2
@@ -74,6 +80,8 @@ def _declare(function, restype, *argtypes):
 
 
 _declare(ntdll.NtQuerySystemInformation, w.ULONG, w.ULONG, ctypes.c_void_p, w.ULONG, ctypes.POINTER(w.ULONG))
+_declare(ntdll.NtQueryInformationProcess, w.ULONG, w.HANDLE, w.ULONG, ctypes.c_void_p, w.ULONG, ctypes.POINTER(w.ULONG))
+_declare(kernel32.OpenProcess, w.HANDLE, w.DWORD, w.BOOL, w.DWORD)
 _declare(kernel32.OpenThread, w.HANDLE, w.DWORD, w.BOOL, w.DWORD)
 _declare(kernel32.CloseHandle, w.BOOL, w.HANDLE)
 _declare(kernel32.LocalFree, ctypes.c_void_p, ctypes.c_void_p)
@@ -113,6 +121,30 @@ def _thread_details(tid):
         kernel32.CloseHandle(handle)
 
 
+def _command_line(pid):
+    """The command line of a process; None when it is gone or cannot be read."""
+    handle = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+    if not handle:
+        return None
+    try:
+        # The text follows the structure in the same buffer. A command line has at most 32,767 characters.
+        buffer = ctypes.create_string_buffer(ctypes.sizeof(UNICODE_STRING) + (1 << 16))
+        if ntdll.NtQueryInformationProcess(handle, PROCESS_COMMAND_LINE_INFORMATION, buffer, len(buffer),
+                                           ctypes.byref(w.ULONG())):
+            return None
+        text = UNICODE_STRING.from_buffer(buffer)
+        return ctypes.wstring_at(text.Buffer, text.Length // 2) if text.Buffer else None
+    finally:
+        kernel32.CloseHandle(handle)
+
+
+def role(command_line):
+    """Which of the app's processes this is, one of ROLES."""
+    if command_line is None:
+        return "other"
+    return next((name for flag, name in HELPERS.items() if flag in command_line), "dock")
+
+
 def _processes(image):
     size = w.ULONG(1 << 21)
     while True:
@@ -138,6 +170,7 @@ def _processes(image):
                     "switches": t.ContextSwitches}
             # Process and thread numbers are reused, so the start time is part of the key.
             found[p.UniqueProcessId, p.CreateTime] = {
+                "role": role(_command_line(p.UniqueProcessId)),
                 "cycles": p.CycleTime, "ticks": p.KernelTime + p.UserTime, "private": p.PrivatePageCount,
                 "working_set": p.WorkingSetSize, "handles": p.HandleCount, "threads": threads}
         if not p.NextEntryOffset:
@@ -216,19 +249,23 @@ def _gpu_ms_per_min(before, after):
 def cost(before: dict, after: dict) -> dict:
     """What those processes cost between two snapshots.
 
-    `metrics` sums all processes; `by_thread` is the process with the most threads. A process or thread that started
-    in between counts in full, one that ended in between is left out.
+    `metrics` sums all processes; `by_process` has each of them by its role; `by_thread` is the process with the most
+    threads. A process or thread that started in between counts in full, one that ended in between is left out.
     """
     seconds = after["at"] - before["at"]
     per_min = 60 / seconds
     old, new = before["processes"], after["processes"]
 
-    cpu = switches = 0
+    roles = {}
     for key, process in new.items():
         earlier = old.get(key)
-        cpu += _cpu_ms(process, earlier)
         earlier_threads = earlier["threads"] if earlier else {}
-        switches += sum(_switches(t, earlier_threads.get(tid)) for tid, t in process["threads"].items())
+        switches = sum(_switches(t, earlier_threads.get(tid)) for tid, t in process["threads"].items())
+        row = roles.setdefault(process["role"], {"cpu_ms_per_min": 0.0, "wakeups_per_min": 0.0, "private_mb": 0.0, "threads": 0})
+        row["cpu_ms_per_min"] += _cpu_ms(process, earlier) * per_min
+        row["wakeups_per_min"] += switches * per_min
+        row["private_mb"] += process["private"] / MB
+        row["threads"] += len(process["threads"])
 
     by_thread = defaultdict(lambda: {"cpu_ms_per_min": 0.0, "wakeups_per_min": 0.0})
     if new:
@@ -242,18 +279,22 @@ def cost(before: dict, after: dict) -> dict:
     def total(field):
         return sum(process[field] for process in new.values())
 
+    def all_roles(field):
+        return sum(row[field] for row in roles.values())
+
     return {
         "seconds": seconds,
         "metrics": {
-            "cpu_ms_per_min": cpu * per_min,
-            "wakeups_per_min": switches * per_min,
-            "private_mb": total("private") / MB,
+            "cpu_ms_per_min": all_roles("cpu_ms_per_min"),
+            "wakeups_per_min": all_roles("wakeups_per_min"),
+            "private_mb": all_roles("private_mb"),
             "working_set_mb": total("working_set") / MB,
             "handles": total("handles"),
-            "threads": sum(len(process["threads"]) for process in new.values()),
+            "threads": all_roles("threads"),
             "processes": len(new),
             "gpu_ms_per_min": _gpu_ms_per_min(before["gpu"], after["gpu"]),
             "gpu_mb": after["gpu"]["bytes"] / MB if after["gpu"] else None,
         },
+        "by_process": {name: roles[name] for name in ROLES if name in roles},
         "by_thread": dict(by_thread),
     }

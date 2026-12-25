@@ -31,6 +31,9 @@ def probe(args):
     threads = sorted(result["by_thread"].items(), key=lambda item: -item[1]["cpu_ms_per_min"])
     print(f"{sample.IMAGE} over {result['seconds']:.1f} s\n")
     print(table.grid(["Metric", "All processes"], metrics), end="\n\n")
+    print(table.grid(["Process", *map(table.label, ("cpu_ms_per_min", "wakeups_per_min", "private_mb", "threads"))],
+                     [[name, *map(table.number, cost.values())] for name, cost in result["by_process"].items()]),
+          end="\n\n")
     print(table.grid(["Thread (main process)", "CPU (ms/min)", "Wake-ups (/min)"],
                      [[name, *map(table.number, cost.values())] for name, cost in threads if any(cost.values())]))
     if args.json:

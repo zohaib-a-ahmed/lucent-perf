@@ -21,6 +21,15 @@ THREAD_HEADER = ["Thread", "Base CPU (ms/min)", "Head CPU (ms/min)", "Base wake-
 TOP_THREADS = 5
 
 
+def label(metric):
+    """The readable name of a metric; "guardian: wakeups_per_min" becomes "Guardian: wake-ups (/min)"."""
+    process, _, name = metric.rpartition(": ")
+    text = NAMES.get(name, name)
+    if not process:
+        return text
+    return f"{process[0].upper()}{process[1:]}: {text if text.startswith('CPU') else text[0].lower() + text[1:]}"
+
+
 def number(value):
     if value == int(value) or abs(value) >= 100:
         return f"{value:,.0f}"
@@ -51,7 +60,7 @@ def _metric_rows(metrics):
     for metric, row in metrics.items():
         base, head, delta = row["base"], row["head"], row["delta_pct"]
         spread = " / ".join(f"{number(side['min'])} to {number(side['max'])}" for side in (base, head))
-        yield [NAMES.get(metric, metric), number(base["median"]), number(head["median"]),
+        yield [label(metric), number(base["median"]), number(head["median"]),
                "n/a" if delta is None else f"{delta:+.1f}%", spread, row["verdict"]]
 
 

@@ -28,12 +28,20 @@ def _delta_pct(base, head):
     return (head - base) / base * 100 if base else None
 
 
+def _readings(reading):
+    """(metric, value) of one scenario: the totals, then each process as "guardian: wakeups_per_min"."""
+    yield from reading.get("metrics", {}).items()
+    for process, metrics in reading.get("by_process", {}).items():
+        for metric, value in metrics.items():
+            yield f"{process}: {metric}", value
+
+
 def summarize(runs: list) -> dict:
     """{scenario: {metric: {"base", "head", "delta_pct", "verdict"}}} for every metric both sides have values for."""
     values = {}
     for run in runs:
         for scenario, reading in run["scenarios"].items():
-            for metric, value in reading.get("metrics", {}).items():
+            for metric, value in _readings(reading):
                 sides = values.setdefault(scenario, {}).setdefault(metric, {"base": [], "head": []})
                 if value is not None:
                     sides[run["side"]].append(value)

@@ -104,6 +104,8 @@ About one A/A run in twenty still shows one wrong verdict somewhere. Repeat a ru
 - **Verdict** is the column that counts. A large percentage with the verdict `same` is noise.
 - **CPU time (ms/min)** is the processor time used per minute, all Lucent processes together. 600 ms/min is 1 % of one
   processor core.
+- Rows that start with **Dock**, **Guardian** or **Key helper** show one of Lucent's processes alone; the rows above
+  them are the totals of all processes.
 - **Wake-ups (/min)** counts how often a thread was put on a processor. Many wake-ups keep a laptop's processor from
   sleeping, even when each one is short.
 - Under `idle`, a second table shows the five threads that cost most. It covers Lucent's main process.
