@@ -126,14 +126,6 @@ jobs:
           BASE_REF: ${{ inputs.base_ref }}
           HEAD_REF: ${{ inputs.head_ref }}
         run: |
-          cat > shots.ps1 <<'X'
-          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          mkdir shots | Out-Null
-          $bmp = New-Object Drawing.Bitmap 1024, 768
-          $g = [Drawing.Graphics]::FromImage($bmp)
-          while ($true) { $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size); $p = [Windows.Forms.Cursor]::Position; $bmp.Save("$pwd\shots\$(Get-Date -Format HHmmss-fff)-$($p.X)-$($p.Y).png"); Start-Sleep -Milliseconds 1500 }
-          X
-          powershell -File shots.ps1 &
           python perf.py run --base base --head head --scenarios "$SCENARIOS" --repeats "$REPEATS" \
             --out results.json --summary summary.md \
             --label-base "$BASE_REF" --label-head "$HEAD_REF" \
@@ -146,9 +138,6 @@ jobs:
         with:
           name: results
           path: results.json
-      - if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
-        with: { name: shots, path: shots }
       - if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:

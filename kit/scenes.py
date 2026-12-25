@@ -65,23 +65,20 @@ def hover(dock):
     y = rect.bottom - round(BAR_MIDDLE * win.window_scale(dock))
     left, right = rect.left, rect.right - 1
     steps = round((SWEEP_END - SWEEP_START) / SWEEP_STEP)
-    over = []
-    print('parked: takes the pointer', win.takes_the_pointer(dock), 'visible', win.user32.IsWindowVisible(dock), rect.left, rect.top, rect.right, rect.bottom)
+    touched = False
 
     def sweep(start):
+        nonlocal touched
         win.move_pointer((left + right) // 2, height - 1)  # the bar hides itself; the screen edge brings it back
         for i in range(steps + 1):
             sleep_until(start + SWEEP_START + i * SWEEP_STEP)
             there = 1 - abs(2 * i / steps - 1)  # 0 at the left end, 1 at the right end, back to 0
-            x = round(left + (right - left) * there)
-            win.move_pointer(x, y)
-            if win.takes_the_pointer(dock):
-                over.append(x)
+            win.move_pointer(round(left + (right - left) * there), y)
+            touched = touched or win.takes_the_pointer(dock)
         win.park_pointer()
 
     result = measure(15, sweep)
-    print("hover", y, len(over), steps, over and (min(over), max(over)))
-    if not over:
+    if not touched:
         raise SceneError("the pointer never touched the bar")
     return result
 
