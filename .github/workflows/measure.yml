@@ -138,9 +138,6 @@ jobs:
         with:
           name: results
           path: results.json
-      - if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
-        with: { name: profiles, path: tmp/run }
       - if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:

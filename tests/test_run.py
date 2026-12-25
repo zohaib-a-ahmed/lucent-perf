@@ -1,7 +1,7 @@
 import unittest
 from collections import Counter
 
-from kit.run import first_frame_ms, launch_order, started_version
+from kit.run import first_frame_ms, launch_order, settled, started_version
 
 LOG = """\
 2026-12-25 04:00:00 pid=4242 lucent-obsidian: started 3.0.29
@@ -18,6 +18,21 @@ class LaunchOrder(unittest.TestCase):
         counts = Counter(launch_order(6))
         self.assertEqual(len(counts), 12)
         self.assertEqual(set(counts.values()), {1})
+
+
+class Settled(unittest.TestCase):
+    EARLY, FULL = {"lucent.db"}, {"lucent.db", "icon.png"}
+
+    def test_waits_until_no_side_changes(self):
+        full = {"base": self.FULL, "head": self.FULL}
+        self.assertFalse(settled(None, full, True))  # one round proves nothing
+        self.assertFalse(settled({"base": self.EARLY, "head": self.FULL}, full, True))
+        self.assertTrue(settled(full, full, True))
+
+    def test_only_different_builds_may_differ(self):
+        sides = {"base": self.EARLY, "head": self.FULL}
+        self.assertFalse(settled(sides, sides, True))
+        self.assertTrue(settled(sides, sides, False))
 
 
 class ExitLog(unittest.TestCase):

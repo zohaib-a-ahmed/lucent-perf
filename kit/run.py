@@ -21,7 +21,8 @@ SIDES = ("base", "head")
 DOCK_TIMEOUT = 60  # seconds
 STARTUP = 15
 SETTLE = 10
-FIRST_LAUNCH = 20  # the unmeasured launch that makes the profile
+FIRST_LAUNCH = 20  # the unmeasured launches that make the profiles
+TEMPLATE_ATTEMPTS = 6
 QUIT_TIMEOUT = 30
 
 WORK = Path(__file__).resolve().parent.parent / "tmp" / "run"  # emptied at every start
@@ -103,16 +104,28 @@ class Launch:
         raise LaunchError(f"no visible dock after {DOCK_TIMEOUT} s")
 
 
-def make_template(side, folder):
-    """A profile the app made itself, with the setup guide marked as done."""
-    template = WORK / f"template-{side}"
+def contents(profile):
+    """What the app has put into a profile, without the values: file names, database keys and remembered tray icons."""
+    data = profile / "Roaming/lucent-obsidian"
+    names = {str(file.relative_to(data)) for file in data.rglob("*") if file.is_file()}
+    with closing(sqlite3.connect(data / "lucent.db")) as db:
+        names |= {f"kv {key}" for key, in db.execute("SELECT key FROM kv")}
+    icons = data / "tray-icons.json"
+    if icons.exists():
+        names |= {f"tray {icon['id']}" for icon in json.loads(icons.read_text("utf-8"))}
+    return names
+
+
+def make_template(side, attempt, folder):
+    """(profile, contents, version): a profile the app made itself, with the setup guide marked as done."""
+    template = WORK / f"template-{side}-{attempt}"
     with Launch(folder, template) as launch:
         try:
             launch.wait_for_dock()
             time.sleep(FIRST_LAUNCH)
             launch.check_alive()
         except LaunchError:
-            save_logs(f"{side}-first", template)
+            save_logs(f"{side}-first-{attempt}", template)
             raise
     with closing(sqlite3.connect(template / "Roaming/lucent-obsidian/lucent.db")) as db:
         row = db.execute("SELECT value FROM kv WHERE key = 'settings'").fetchone()
@@ -121,7 +134,33 @@ def make_template(side, folder):
         db.commit()
     version = started_version(launch.log())
     (template / "Roaming/lucent/exit.log").unlink()
-    return template, version
+    return template, contents(template), version
+
+
+def settled(earlier, latest, same_build):
+    """Whether both sides made the same profile twice in a row; one build must also make the same one on both sides.
+
+    Each argument is {side: contents}."""
+    return earlier == latest and (not same_build or latest["base"] == latest["head"])
+
+
+def make_templates(folders, same_build):
+    """{side: (profile, version)}.
+
+    Programs that start with Windows are still appearing during the first launches. A profile made before one of them
+    misses its icon, and then every launch from that profile has to fetch it. So both sides make new profiles until
+    nothing changes any more.
+    """
+    earlier = None
+    for attempt in range(1, TEMPLATE_ATTEMPTS + 1):
+        made = {side: make_template(side, attempt, folders[side]) for side in SIDES}
+        latest = {side: made[side][1] for side in SIDES}
+        for side in SIDES:
+            print(f"profile {attempt} {side}: {', '.join(sorted(latest[side]))}")
+        if settled(earlier, latest, same_build):
+            return {side: (made[side][0], made[side][2]) for side in SIDES}
+        earlier = latest
+    raise LaunchError(f"the first profiles still differ after {TEMPLATE_ATTEMPTS} attempts")
 
 
 def save_logs(name, profile):
@@ -137,7 +176,7 @@ def measure_startup(launch):
     dock, visible_ms = launch.wait_for_dock()
     scenes.sleep_until(launch.started + STARTUP)
     result = cost(before, snapshot())
-    return dock, {"seconds": result["seconds"], "metrics": {
+    return dock, {**result, "metrics": {
         "first_frame_ms": first_frame_ms(launch.log()),
         "dock_visible_ms": visible_ms,
         "cpu_ms": result["metrics"]["cpu_ms_per_min"] * result["seconds"] / 60,
@@ -190,17 +229,12 @@ def main(args):
         "runs": [],
     }
     print(json.dumps(result["machine"]))
-    templates = {}
+    templates = make_templates(folders, bool(args.sha_base) and args.sha_base == args.sha_head)
     for side in SIDES:
-        templates[side], version = make_template(side, folders[side])
         result["sides"][side] = {"label": getattr(args, f"label_{side}"), "sha": getattr(args, f"sha_{side}"),
-                                 "version": version}
-    print(subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Process | ? { $_.StartTime -and $_.SessionId -ne 0 } | Sort StartTime | % { $_.StartTime.ToString('HH:mm:ss') + ' ' + $_.Name }"], capture_output=True, text=True).stdout)
-    for icon in templates["base"].rglob("313e69dd3bcd04ac.png"):
-        print("removed", icon)
-        icon.unlink()
+                                 "version": templates[side][1]}
     for repeat, side in launch_order(args.repeats):
-        run = one_run(side, repeat, folders[side], templates[side], scenarios)
+        run = one_run(side, repeat, folders[side], templates[side][0], scenarios)
         result["runs"].append(run)
         print(f"{side} {repeat}: {run.get('error') or 'ok'}")
         for name, scenario in run["scenarios"].items():
