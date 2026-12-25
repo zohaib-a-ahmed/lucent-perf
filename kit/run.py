@@ -233,9 +233,6 @@ def main(args):
     for side in SIDES:
         result["sides"][side] = {"label": getattr(args, f"label_{side}"), "sha": getattr(args, f"sha_{side}"),
                                  "version": templates[side][1]}
-    for icon in templates["base"][0].rglob("0e1080aad55cee78.png"):
-        print("removed", icon)
-        icon.unlink()
     for repeat, side in launch_order(args.repeats):
         run = one_run(side, repeat, folders[side], templates[side][0], scenarios)
         result["runs"].append(run)
