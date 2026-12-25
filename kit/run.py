@@ -53,7 +53,8 @@ def first_frame_ms(log):
 
 
 class Launch:
-    """One running copy of the app with a profile folder of its own. Leaving the `with` block closes it."""
+    """One running copy of the app with a profile folder of its own. Leaving the `with` block closes it.
+    It starts the way a user's copy starts: it takes over the taskbar, which also brings up its guardian process."""
 
     def __init__(self, folder, profile):
         self.folder, self.exe, self.profile = folder, folder / EXE, profile
@@ -66,7 +67,7 @@ class Launch:
         win.park_pointer()
         self.stderr = open(self.profile / "stderr.log", "wb")
         self.started = time.perf_counter()
-        self.process = subprocess.Popen([self.exe, "--keep-taskbar"], env=self.env, cwd=self.folder,
+        self.process = subprocess.Popen([self.exe], env=self.env, cwd=self.folder,
                                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.stderr)
         return self
 
