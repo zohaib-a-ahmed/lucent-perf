@@ -66,6 +66,7 @@ with a fresh profile and goes through these scenarios:
 | `windows` | Three plain windows open, take focus, maximize, restore, minimize, move and close on a fixed timeline. | 30 s |
 | `fullscreen` | One window covers the whole screen. | 30 s |
 | `hover` | The pointer moves along the dock and back at a fixed speed. | 15 s |
+| `game` | As `fullscreen`, but Lucent takes the window for a game and goes into its game mode. | 30 s |
 
 Base and head run in turn on the same machine, five times each by default. The order alternates: base first, then head
 first. This way a slow phase of the machine affects both sides.

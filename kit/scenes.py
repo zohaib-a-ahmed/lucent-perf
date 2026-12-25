@@ -1,4 +1,6 @@
 """The scripted scenarios. Every launch gets the same calls at the same moments."""
+import os
+import shutil
 import subprocess
 import sys
 import time
@@ -6,6 +8,10 @@ from pathlib import Path
 
 from kit import win
 from kit.sample import cost, snapshot
+
+ROOT = Path(__file__).resolve().parent.parent
+# Lucent takes a program for a game by its path. This is the folder and name of a packaged Unreal game.
+GAME = ROOT / "tmp" / "run" / "Binaries" / "Win64" / "Dummy-Win64-Shipping.exe"
 
 PAUSE = 3  # seconds after a scenario, so that its end does not leak into the next one
 
@@ -33,9 +39,10 @@ def idle(dock):
     return measure(60)
 
 
-def with_dummy(timeline, seconds):
-    """Measures while `kit/dummy.py` acts out that timeline."""
-    with subprocess.Popen([sys.executable, "-m", "kit.dummy", timeline], cwd=Path(__file__).parent.parent, text=True,
+def with_dummy(timeline, seconds, program=sys.executable, at_the_end=lambda: None):
+    """Measures while `kit/dummy.py` acts out that timeline. `at_the_end` runs while its last window is still there."""
+    with subprocess.Popen([program, "-m", "kit.dummy", timeline], cwd=ROOT, text=True,
+                          env={**os.environ, "PYTHONHOME": sys.base_prefix},  # a copied Python finds its library by it
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           creationflags=subprocess.CREATE_NO_WINDOW) as dummy:
         if dummy.stdout.readline().strip() != "ready":
@@ -46,6 +53,7 @@ def with_dummy(timeline, seconds):
             dummy.stdin.flush()
 
         result = measure(seconds, go)
+        at_the_end()
         refused = dummy.stdout.readline().strip()
     if refused != "0":
         raise SceneError(f"Windows refused to bring a test window to the front {refused or 'and it stopped'} times")
@@ -58,6 +66,25 @@ def windows(dock):
 
 def fullscreen(dock):
     return with_dummy("fullscreen", 30)
+
+
+def game_program():
+    """A copy of Python that Lucent takes for a game."""
+    if not GAME.exists():
+        GAME.parent.mkdir(parents=True, exist_ok=True)
+        home = Path(sys.base_prefix)
+        for library in home.glob("*.dll"):
+            shutil.copy(library, GAME.parent)
+        shutil.copy(home / "python.exe", GAME)
+    return GAME
+
+
+def game(dock):
+    def check():
+        if not win.in_game_mode(dock):
+            raise SceneError("Lucent did not take the test program for a game")
+
+    return with_dummy("fullscreen", 30, game_program(), check)
 
 
 def hover(dock):
@@ -83,4 +110,4 @@ def hover(dock):
     return result
 
 
-SCENES = {"idle": idle, "windows": windows, "fullscreen": fullscreen, "hover": hover}
+SCENES = {"idle": idle, "windows": windows, "fullscreen": fullscreen, "hover": hover, "game": game}

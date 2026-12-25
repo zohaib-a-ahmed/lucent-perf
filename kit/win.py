@@ -14,6 +14,7 @@ SM_CXSCREEN, SM_CYSCREEN = 0, 1
 PER_MONITOR_AWARE_V2 = -4
 PROCESS_TERMINATE = 0x0001
 PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+BELOW_NORMAL_PRIORITY_CLASS = 0x4000
 
 
 class DISPLAY_DEVICE(ctypes.Structure):
@@ -37,12 +38,14 @@ declare(user32.IsWindowVisible, w.BOOL, w.HWND)
 declare(user32.GetWindowRect, w.BOOL, w.HWND, ctypes.POINTER(w.RECT))
 declare(user32.GetWindowLongPtrW, ctypes.c_ssize_t, w.HWND, ctypes.c_int)
 declare(user32.GetDpiForWindow, w.UINT, w.HWND)
+declare(user32.GetWindowThreadProcessId, w.DWORD, w.HWND, ctypes.POINTER(w.DWORD))
 declare(user32.SetCursorPos, w.BOOL, ctypes.c_int, ctypes.c_int)
 declare(user32.GetSystemMetrics, ctypes.c_int, ctypes.c_int)
 declare(user32.SetProcessDpiAwarenessContext, w.BOOL, ctypes.c_void_p)
 declare(user32.EnumDisplayDevicesW, w.BOOL, w.LPCWSTR, w.DWORD, ctypes.POINTER(DISPLAY_DEVICE), w.DWORD)
 declare(kernel32.OpenProcess, w.HANDLE, w.DWORD, w.BOOL, w.DWORD)
 declare(kernel32.CloseHandle, w.BOOL, w.HANDLE)
+declare(kernel32.GetPriorityClass, w.DWORD, w.HANDLE)
 declare(kernel32.TerminateProcess, w.BOOL, w.HANDLE, w.UINT)
 declare(kernel32.QueryFullProcessImageNameW, w.BOOL, w.HANDLE, w.DWORD, w.LPWSTR, ctypes.POINTER(w.DWORD))
 declare(kernel32.K32EnumProcesses, w.BOOL, ctypes.c_void_p, w.DWORD, ctypes.POINTER(w.DWORD))
@@ -77,6 +80,18 @@ def window_scale(window):
 def takes_the_pointer(window):
     """Lucent's bar lets clicks through except while the pointer is over the bar itself."""
     return not user32.GetWindowLongPtrW(window, GWL_EXSTYLE) & WS_EX_TRANSPARENT
+
+
+def in_game_mode(dock):
+    """While a game is in front, Lucent runs its own process at below-normal priority."""
+    pid = w.DWORD()
+    user32.GetWindowThreadProcessId(dock, ctypes.byref(pid))
+    process = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+    if not process:
+        return False
+    priority = kernel32.GetPriorityClass(process)
+    kernel32.CloseHandle(process)
+    return priority == BELOW_NORMAL_PRIORITY_CLASS
 
 
 def screen_size():
