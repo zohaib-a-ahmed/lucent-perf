@@ -66,6 +66,7 @@ def hover(dock):
     left, right = rect.left, rect.right - 1
     steps = round((SWEEP_END - SWEEP_START) / SWEEP_STEP)
     over = []
+    print('parked: takes the pointer', win.takes_the_pointer(dock), 'visible', win.user32.IsWindowVisible(dock), rect.left, rect.top, rect.right, rect.bottom)
 
     def sweep(start):
         win.move_pointer((left + right) // 2, height - 1)  # the bar hides itself; the screen edge brings it back

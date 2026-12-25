@@ -10,7 +10,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
-from kit import scenes, win
+from kit import scenes, stats, table, win
 from kit.sample import cost, snapshot
 
 EXE = "lucent-obsidian.exe"
@@ -24,7 +24,7 @@ SETTLE = 10
 FIRST_LAUNCH = 20  # the unmeasured launch that makes the profile
 QUIT_TIMEOUT = 30
 
-WORK = Path(__file__).resolve().parent.parent / "work"
+WORK = Path(__file__).resolve().parent.parent / "tmp" / "run"  # emptied at every start
 SETTINGS = {"hasCompletedSetup": True, "language": "en", "launchAtLogin": False}
 
 
@@ -197,20 +197,8 @@ def main(args):
         for name, scenario in run["scenarios"].items():
             print(f"  {name}: {json.dumps(scenario['metrics'])}")
 
+    result["summary"] = stats.summarize(result["runs"])
     Path(args.out).write_text(json.dumps(result, indent=1), "utf-8")
+    if args.summary:
+        Path(args.summary).write_text(table.markdown(result), "utf-8")
     return 1 if any("error" in run for run in result["runs"]) else 0
-
-
-if __name__ == "__main__":
-    import argparse
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--base", required=True)
-    parser.add_argument("--head", required=True)
-    parser.add_argument("--scenarios", default=",".join(SCENARIOS))
-    parser.add_argument("--repeats", type=int, default=5)
-    parser.add_argument("--out", default="results.json")
-    parser.add_argument("--summary")
-    for name in ("label", "sha"):
-        for side in SIDES:
-            parser.add_argument(f"--{name}-{side}", default=side if name == "label" else "")
-    raise SystemExit(main(parser.parse_args()))
