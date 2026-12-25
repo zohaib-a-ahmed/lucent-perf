@@ -81,7 +81,6 @@ def parse(argv=None):
         sub.add_argument("--scenarios", default=SCENARIOS, help="comma-separated (default: all)")
         sub.add_argument("--repeats", type=int, default=5, help="runs per side (default: 5)")
         sub.add_argument("--settings", default="{}", metavar="JSON", help='Lucent settings, such as {"autoHideDock": true}')
-        sub.add_argument("--frames", action="store_true", help="also count the frames Lucent draws; the logging costs a little")
 
     sub = command(run, "measure two builds; only on a machine where no other Lucent runs")
     sub.add_argument("--base", required=True, metavar="DIR", help="folder with the base lucent-obsidian.exe")

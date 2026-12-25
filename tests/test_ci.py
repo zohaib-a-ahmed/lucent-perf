@@ -47,7 +47,7 @@ class Repositories(unittest.TestCase):
     def measure(self, head, base=None):
         """Runs `ci --no-wait` and returns the two sides the workflow would be started with."""
         args = SimpleNamespace(fetch=None, head=head, base=base, name=None, scenarios="idle", repeats=3, settings="{}",
-                               frames=False, no_wait=True)
+                               no_wait=True)
         with (mock.patch.object(ci, "settings", return_value=self.cfg),
               mock.patch.object(ci, "start", return_value=1) as start,
               contextlib.redirect_stdout(io.StringIO())):

@@ -57,11 +57,9 @@ class Launch:
     """One running copy of the app with a profile folder of its own. Leaving the `with` block closes it.
     It starts the way a user's copy starts: it takes over the taskbar, which also brings up its guardian process."""
 
-    def __init__(self, folder, profile, count_frames=False):
+    def __init__(self, folder, profile):
         self.folder, self.exe, self.profile = folder, folder / EXE, profile
         self.env = {**os.environ, "APPDATA": str(profile / "Roaming"), "LOCALAPPDATA": str(profile / "Local")}
-        if count_frames:
-            self.env["LUCENT_PERF"] = "1"  # the app then logs every frame that takes longer than 4 ms
         self.leftovers = 0
 
     def __enter__(self):
@@ -91,13 +89,6 @@ class Launch:
             return (self.profile / "Roaming/lucent/exit.log").read_text("utf-8", "replace")
         except FileNotFoundError:
             return ""
-
-    def frames(self):
-        """How many frames the app has logged so far."""
-        try:
-            return (self.profile / "Roaming/lucent-obsidian/perf.log").read_text("utf-8", "replace").count(" render ")
-        except FileNotFoundError:
-            return 0
 
     def check_alive(self):
         if self.process.poll() is not None:
@@ -194,12 +185,12 @@ def measure_startup(launch):
     }}
 
 
-def one_run(side, repeat, folder, template, scenarios, count_frames):
+def one_run(side, repeat, folder, template, scenarios):
     """The `runs` entry of one launch. `error` is there only when something went wrong."""
     profile = WORK / f"{side}-{repeat}"
     shutil.copytree(template, profile)
     run = {"side": side, "repeat": repeat, "scenarios": {}}
-    launch = Launch(folder, profile, count_frames)
+    launch = Launch(folder, profile)
     try:
         with launch:
             dock, startup = measure_startup(launch)
@@ -208,11 +199,8 @@ def one_run(side, repeat, folder, template, scenarios, count_frames):
             time.sleep(SETTLE)
             for name, scene in scenes.SCENES.items():
                 if name in scenarios:
-                    earlier = launch.frames()
                     result = scene(dock)
                     launch.check_alive()
-                    if count_frames:
-                        result["metrics"]["frames_per_min"] = (launch.frames() - earlier) * 60 / result["seconds"]
                     run["scenarios"][name] = result
                     time.sleep(scenes.PAUSE)
     except (LaunchError, scenes.SceneError) as error:
@@ -249,7 +237,7 @@ def main(args):
         result["sides"][side] = {"label": getattr(args, f"label_{side}"), "sha": getattr(args, f"sha_{side}"),
                                  "version": templates[side][1]}
     for repeat, side in launch_order(args.repeats):
-        run = one_run(side, repeat, folders[side], templates[side][0], scenarios, args.frames)
+        run = one_run(side, repeat, folders[side], templates[side][0], scenarios)
         result["runs"].append(run)
         print(f"{side} {repeat}: {run.get('error') or 'ok'}")
         for name, scenario in run["scenarios"].items():
