@@ -56,7 +56,8 @@ The names of the GitHub repositories are constants at the top of `kit/ci.py`. Ch
 
 ## How a measurement works
 
-Each run of Lucent starts with a fresh profile and goes through these scenarios:
+Lucent starts the way a user's copy does, takes over the taskbar, and brings up its helper processes. Each run starts
+with a fresh profile and goes through these scenarios:
 
 | Scenario | What happens | Length |
 | --- | --- | --- |
@@ -68,6 +69,9 @@ Each run of Lucent starts with a fresh profile and goes through these scenarios:
 
 Base and head run in turn on the same machine, five times each by default. The order alternates: base first, then head
 first. This way a slow phase of the machine affects both sides.
+
+Before anything is measured, each side makes its profile again until two in a row are the same. A profile made while
+the machine is still starting its own programs lacks cached icons, and every run from it would then do extra work.
 
 The tables show the median of the runs. A difference gets a verdict by this rule:
 
@@ -81,18 +85,20 @@ The measurement itself is checked with an A/A run: the same version on both side
 
 ## What it can see
 
-Two A/A runs with five repeats showed how much the numbers move by themselves on GitHub's machines. A change has to
-be larger than this to get a verdict:
+Two A/A runs with five repeats showed how much the totals move by themselves on GitHub's machines. A change that is
+larger than this gets a verdict on any machine; a calm machine also shows smaller ones:
 
 | Metric | idle | windows | fullscreen | hover |
 | --- | --- | --- | --- | --- |
-| CPU time | 10 % | 10 % | 15 % | 25 % |
-| Wake-ups | 7 % | 5 % | 8 % | 19 % |
-| Private memory | 15 % | 12 % | 12 % | 3 % |
+| CPU time | 18 % | 21 % | 21 % | 12 % |
+| Wake-ups | 5 % | 4 % | 15 % | 26 % |
+| Private memory | 13 % | 11 % | 11 % | 2 % |
 
-At startup: 14 % for the first frame, 11 % for CPU time.
+At startup: 11 % for the first frame, 11 % for CPU time.
 
-About one A/A run in twenty still shows one wrong verdict somewhere. Repeat a run whose verdict surprises you, or use
+A change inside one small process is easier to see in that process's own rows than in the totals.
+
+Four A/A runs in a row had no wrong verdict. One can still happen: repeat a run whose verdict surprises you, or use
 `--repeats 7`.
 
 ## How to read a table
