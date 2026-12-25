@@ -56,9 +56,7 @@ class Launch:
     """One running copy of the app with a profile folder of its own. Leaving the `with` block closes it."""
 
     def __init__(self, folder, profile):
-        self.folder, self.exe, self.profile = WORK / "app", WORK / "app" / EXE, profile
-        self.folder.mkdir(parents=True, exist_ok=True)
-        shutil.copy(folder / EXE, self.exe)
+        self.folder, self.exe, self.profile = folder, folder / EXE, profile
         self.env = {**os.environ, "APPDATA": str(profile / "Roaming"), "LOCALAPPDATA": str(profile / "Local")}
         self.leftovers = 0
 
@@ -143,7 +141,6 @@ def measure_startup(launch):
         "dock_visible_ms": visible_ms,
         "cpu_ms": result["metrics"]["cpu_ms_per_min"] * result["seconds"] / 60,
         "private_mb": result["metrics"]["private_mb"],
-        "handles": result["metrics"]["handles"],
     }}
 
 
