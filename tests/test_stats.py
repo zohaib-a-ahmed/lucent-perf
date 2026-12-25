@@ -27,6 +27,11 @@ class Verdict(unittest.TestCase):
         self.assertEqual(row([100, 100, 100], [79, 81, 99])["verdict"], "same")
         self.assertEqual(row([100, 100, 100], [78, 79, 98])["verdict"], "better")
 
+    def test_a_change_under_one_percent_is_the_same(self):
+        # Seen in an A/A run: the handle count is so steady that three handles more passed the other two conditions.
+        self.assertEqual(row([1128, 1128, 1128, 1129, 1129], [1130, 1131, 1131, 1132, 1132])["verdict"], "same")
+        self.assertEqual(row([1000, 1000, 1001], [1020, 1021, 1021])["verdict"], "worse")
+
     def test_fewer_than_three_runs_give_no_verdict(self):
         self.assertEqual(row([100, 100, 100], [10, 10])["verdict"], "too few runs")
 

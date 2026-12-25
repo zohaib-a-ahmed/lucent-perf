@@ -2,6 +2,7 @@
 from statistics import median
 
 MIN_RUNS = 3
+MIN_CHANGE = 0.01  # of the base median: a count that hardly moves would otherwise flip on two handles more
 
 
 def describe(values):
@@ -9,13 +10,13 @@ def describe(values):
 
 
 def verdict(base, head):
-    """Whether head differs from base by more than the runs differ among themselves."""
+    """Whether head differs from base by more than the runs differ among themselves, and by at least 1 %."""
     if min(len(base), len(head)) < MIN_RUNS:
         return "too few runs"
     apart = max(head) < min(base) or max(base) < min(head)
     scatter = max(max(side) - min(side) for side in (base, head)) / 2
     difference = median(head) - median(base)
-    if not apart or abs(difference) <= 2 * scatter:
+    if not apart or abs(difference) <= 2 * scatter or abs(difference) < MIN_CHANGE * abs(median(base)):
         return "same"
     return "better" if difference < 0 else "worse"
 

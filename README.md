@@ -72,11 +72,28 @@ first. This way a slow phase of the machine affects both sides.
 The tables show the median of the runs. A difference gets a verdict by this rule:
 
 - **better** or **worse**: the ranges of the two sides do not overlap, and the medians differ by more than twice the
-  larger scatter. The scatter is half the distance between the lowest and the highest run of one side.
+  larger scatter and by at least 1 %. The scatter is half the distance between the lowest and the highest run of one
+  side.
 - **same**: everything else.
 - **too few runs**: a side has fewer than three runs.
 
 The measurement itself is checked with an A/A run: the same version on both sides. Every verdict must then be `same`.
+
+## What it can see
+
+Two A/A runs with five repeats showed how much the numbers move by themselves on GitHub's machines. A change has to
+be larger than this to get a verdict:
+
+| Metric | idle | windows | fullscreen | hover |
+| --- | --- | --- | --- | --- |
+| CPU time | 10 % | 10 % | 15 % | 25 % |
+| Wake-ups | 7 % | 5 % | 8 % | 19 % |
+| Private memory | 15 % | 12 % | 12 % | 3 % |
+
+At startup: 14 % for the first frame, 11 % for CPU time.
+
+About one A/A run in twenty still shows one wrong verdict somewhere. Repeat a run whose verdict surprises you, or use
+`--repeats 7`.
 
 ## How to read a table
 
@@ -93,10 +110,11 @@ The measurement itself is checked with an A/A run: the same version on both side
 
 ## Limits
 
-- GitHub's machines have no graphics card. Windows draws with the processor there, so drawing shows up as CPU time, and
-  the tables have no graphics rows. `probe` shows graphics numbers on a PC that has them.
+- GitHub's machines have no graphics card. Windows draws with the processor there, so drawing costs CPU time, and the
+  graphics rows count that software drawing. `probe` shows a real card's numbers on a PC that has one.
 - Numbers from different runs are not comparable, because GitHub's machines differ. Compare only inside one result file.
-- A run takes about half an hour.
+- A run with five repeats of all scenarios takes about 40 minutes: up to 12 for a build that is not cached, and 30 for
+  the measurement.
 - The scenarios use a small screen and a fresh profile. A real setup costs more or less than that.
 
 ## License
