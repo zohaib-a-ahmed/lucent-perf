@@ -65,6 +65,12 @@ class Tables(unittest.TestCase):
         self.assertIn("| t3 |", text)
         self.assertNotIn("| t2 |", text)
 
+    def test_failed_runs_are_named(self):
+        all_runs = runs([1, 1, 1], [1, 1, 1])
+        all_runs[4]["error"] = "no visible dock"
+        for render in (table.markdown, table.console):
+            self.assertIn("these runs failed: head 2.", render(result(all_runs)))
+
     def test_every_metric_row_shows_both_sides(self):
         shown = result(runs([100, 101, 102], [80, 81, 82]))
         expected = ["CPU time (ms/min)", "101", "81", "-19.8%", "100 to 102 / 80 to 82", "better"]

@@ -18,7 +18,7 @@ Its purpose is to show whether a change makes Lucent cheaper before that change 
 
 ## Commands
 
-You need Windows, Python 3.12 or newer, `git`, and [`gh`](https://cli.github.com) signed in. There is nothing to install.
+You need Windows, Python 3.13 or newer, `git`, and [`gh`](https://cli.github.com) signed in. There is nothing to install.
 
 | Command | What it does |
 | --- | --- |
@@ -83,6 +83,7 @@ The measurement itself is checked with an A/A run: the same version on both side
 - Lower is better in every row.
 - **Base** and **Head** are medians. **Change** is head against base in percent.
 - **Spread** is the lowest and the highest run of each side. A wide spread means the number is not steady.
+- A line "Incomplete" above the tables names runs that failed. The result file says why.
 - **Verdict** is the column that counts. A large percentage with the verdict `same` is noise.
 - **CPU time (ms/min)** is the processor time used per minute, all Lucent processes together. 600 ms/min is 1 % of one
   processor core.

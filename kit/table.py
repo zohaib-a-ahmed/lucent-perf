@@ -38,10 +38,12 @@ def _heading(result):
     machine, sides = result["machine"], result["sides"]
     where = "a GitHub runner" if machine["where"] == "github" else "a local machine"
     graphics = ", ".join(machine["gpu"]) or "none"
+    failed = [f"{run['side']} {run['repeat']}" for run in result["runs"] if "error" in run]
     return [
         f"Base {_side(sides['base'])} against head {_side(sides['head'])}, {result['config']['repeats']} runs each.",
         f"Measured on {where}: {machine['os']}, {machine['cpu']}, {machine['logical_cpus']} logical CPUs, "
         f"{number(machine['ram_gb'])} GB memory, graphics: {graphics}, screen {machine['screen']}.",
+        *([f"Incomplete: these runs failed: {', '.join(failed)}."] if failed else []),
     ]
 
 
