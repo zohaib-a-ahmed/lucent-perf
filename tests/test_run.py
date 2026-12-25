@@ -1,7 +1,7 @@
 import unittest
 from collections import Counter
 
-from kit.run import first_frame_ms, launch_order, settled, started_version
+from kit.run import first_frame_ms, frames_between, launch_order, settled, started_version
 
 LOG = """\
 2026-12-25 04:00:00 pid=4242 lucent-obsidian: started 3.0.29
@@ -33,6 +33,13 @@ class Settled(unittest.TestCase):
         sides = {"base": self.EARLY, "head": self.FULL}
         self.assertFalse(settled(sides, sides, True))
         self.assertTrue(settled(sides, sides, False))
+
+
+class Frames(unittest.TestCase):
+    def test_counts_only_frames_inside_the_measurement(self):
+        log = ("99900 dock main render 80.0ms genie=false\n100000 dock main render 70.1ms genie=false\n"
+               "101500 bar main shown=true\n129999 dock main render 71.0ms genie=false\n130000 dock main render 9.0ms genie=false\n")
+        self.assertEqual(frames_between(log, 100, 130), 2)
 
 
 class ExitLog(unittest.TestCase):
