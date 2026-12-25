@@ -67,7 +67,9 @@ with a fresh profile and goes through these scenarios:
 | `fullscreen` | One window covers the whole screen. | 30 s |
 | `hover` | The pointer moves along the dock and back at a fixed speed. | 15 s |
 | `game` | As `fullscreen`, but Lucent takes the window for a game and goes into its game mode. | 30 s |
-| `near` | Nothing, with the pointer lying still a little above the bar. | 30 s |
+| `near` | Nothing, with the pointer lying still a little above the bar's window. | 30 s |
+| `low` | Nothing, with the pointer lying still inside that window, above the bar. | 30 s |
+| `on` | Nothing, with the pointer lying still on the bar. | 30 s |
 
 Lucent runs with the settings of a new installation. `--settings '{"autoHideDock": true}'` measures it with others.
 The names are the keys Lucent uses in its own database.
@@ -129,7 +131,7 @@ Five A/A runs in a row had no wrong verdict. One can still happen: repeat a run 
 - GitHub's machines have no graphics card. Windows draws with the processor there, so drawing costs CPU time, and the
   graphics rows count that software drawing. `probe` shows a real card's numbers on a PC that has one.
 - Numbers from different runs are not comparable, because GitHub's machines differ. Compare only inside one result file.
-- A run with five repeats of all scenarios takes about 45 minutes: up to 12 for a build that is not cached, and 36 for
+- A run with five repeats of all scenarios takes about 65 minutes: up to 12 for a build that is not cached, and 53 for
   the measurement.
 - The scenarios use a small screen and a fresh profile. A real setup costs more or less than that.
 

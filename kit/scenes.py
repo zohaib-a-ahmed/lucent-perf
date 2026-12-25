@@ -120,4 +120,30 @@ def near(dock):
     return result
 
 
-SCENES = {"idle": idle, "windows": windows, "fullscreen": fullscreen, "hover": hover, "game": game, "near": near}
+def low(dock):
+    """The pointer lies still inside the bar's window, which is as wide as the screen and taller than the bar."""
+    rect = win.window_rect(dock)
+    win.move_pointer((rect.left + rect.right) // 2, rect.top + 10)
+    result = measure(30)
+    win.park_pointer()
+    return result
+
+
+def on(dock):
+    """The pointer lies still on the bar."""
+    rect, (_, height) = win.window_rect(dock), win.screen_size()
+    x = (rect.left + rect.right) // 2
+    win.move_pointer(x, height - 1)  # the bar hides itself; the screen edge brings it back
+    time.sleep(1)
+    win.move_pointer(x, rect.bottom - round(BAR_MIDDLE * win.window_scale(dock)))
+    time.sleep(2)
+    result = measure(30)
+    touched = win.takes_the_pointer(dock)
+    win.park_pointer()
+    if not touched:
+        raise SceneError("the pointer did not rest on the bar")
+    return result
+
+
+SCENES = {"idle": idle, "windows": windows, "fullscreen": fullscreen, "hover": hover, "game": game, "near": near,
+          "low": low, "on": on}
