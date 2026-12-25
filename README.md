@@ -71,6 +71,7 @@ with a fresh profile and goes through these scenarios:
 | `low` | Nothing, with the pointer lying still inside that window, above the bar. | 30 s |
 | `on` | Nothing, with the pointer lying still on the bar. | 30 s |
 | `aim` | As `game`, with a mouse that moves 500 times a second. Also measured: how long Windows needs to deliver a movement. | 30 s |
+| `mouse` | The same moving mouse on the empty desktop. | 30 s |
 
 Lucent runs with the settings of a new installation. `--settings '{"autoHideDock": true}'` measures it with others.
 The names are the keys Lucent uses in its own database.
@@ -132,7 +133,7 @@ Five A/A runs in a row had no wrong verdict. One can still happen: repeat a run 
 - GitHub's machines have no graphics card. Windows draws with the processor there, so drawing costs CPU time, and the
   graphics rows count that software drawing. `probe` shows a real card's numbers on a PC that has one.
 - Numbers from different runs are not comparable, because GitHub's machines differ. Compare only inside one result file.
-- A run with five repeats of all scenarios takes about 70 minutes: up to 12 for a build that is not cached, and 58 for
+- A run with five repeats of all scenarios takes about 75 minutes: up to 12 for a build that is not cached, and 63 for
   the measurement.
 - The scenarios use a small screen and a fresh profile. A real setup costs more or less than that.
 

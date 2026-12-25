@@ -92,9 +92,10 @@ def game(dock, during=lambda start: None):
     return with_dummy("fullscreen", 30, game_program(), during, check)
 
 
-def aim(dock):
-    """A game with a mouse that moves all the time. Windows hands a movement on once every program that listens to the
-    mouse has answered, so the time it takes is the delay they cause."""
+def with_moving_mouse(scene):
+    """The result of `scene(during)` while the mouse moves all the time in the middle of the screen. Windows hands a
+    movement on once every program that listens to the mouse has answered, so the time it takes is the delay they
+    cause."""
     width, height = win.screen_size()
     took = []
 
@@ -110,11 +111,19 @@ def aim(dock):
             if step == 50 and win.pointer()[0] == width // 2:
                 raise SceneError("the mouse did not move")
 
-    result = game(dock, shake)
+    result = scene(shake)
     win.park_pointer()
     result["metrics"]["mouse_us"] = statistics.median(took)
     result["metrics"]["mouse_slow_us"] = statistics.quantiles(took, n=100)[98]
     return result
+
+
+def aim(dock):
+    return with_moving_mouse(lambda during: game(dock, during))
+
+
+def mouse(dock):
+    return with_moving_mouse(lambda during: measure(30, during))
 
 
 def hover(dock):
@@ -175,4 +184,4 @@ def on(dock):
 
 
 SCENES = {"idle": idle, "windows": windows, "fullscreen": fullscreen, "hover": hover, "game": game, "near": near,
-          "low": low, "on": on, "aim": aim}
+          "low": low, "on": on, "aim": aim, "mouse": mouse}

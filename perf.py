@@ -5,7 +5,7 @@ import sys
 import time
 from pathlib import Path
 
-SCENARIOS = "startup,idle,windows,fullscreen,hover,game,near,low,on,aim"
+SCENARIOS = "startup,idle,windows,fullscreen,hover,game,near,low,on,aim,mouse"
 REPO_URL = "https://github.com/zohaib-a-ahmed/lucent-perf"
 
 
