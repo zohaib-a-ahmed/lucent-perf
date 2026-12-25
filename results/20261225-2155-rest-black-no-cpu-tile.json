@@ -1,0 +1,4076 @@
+{
+ "schema": 1,
+ "when": "2026-12-25T21:55:35Z",
+ "machine": {
+  "os": "Windows-2025Server-10.0.26100-SP0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus": 4,
+  "ram_gb": 16.0,
+  "gpu": [
+   "Microsoft Hyper-V Video"
+  ],
+  "screen": "1024x768",
+  "where": "github"
+ },
+ "sides": {
+  "base": {
+   "label": "perf/calm-cursor",
+   "sha": "6f899b22139ed989a9cbe98e7ac7112d738c0770",
+   "version": "3.0.29"
+  },
+  "head": {
+   "label": "perf/calm-cursor",
+   "sha": "6f899b22139ed989a9cbe98e7ac7112d738c0770",
+   "version": "3.0.29"
+  }
+ },
+ "config": {
+  "scenarios": [
+   "idle",
+   "hover",
+   "low",
+   "on"
+  ],
+  "repeats": 3,
+  "settings": {
+   "theme": "black",
+   "disabledModules": [
+    "network",
+    "battery",
+    "cpu"
+   ]
+  }
+ },
+ "runs": [
+  {
+   "side": "base",
+   "repeat": 1,
+   "scenarios": {
+    "idle": {
+     "seconds": 60.00332679999997,
+     "metrics": {
+      "cpu_ms_per_min": 216.05070060096253,
+      "wakeups_per_min": 2972.8351661994866,
+      "private_mb": 57.921875,
+      "working_set_mb": 106.8515625,
+      "handles": 1121,
+      "threads": 35,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 202.0296775577039,
+       "wakeups_per_min": 2570.857454523673,
+       "private_mb": 52.26171875,
+       "threads": 29
+      },
+      "guardian": {
+       "cpu_ms_per_min": 13.703741328846498,
+       "wakeups_per_min": 401.9777116758135,
+       "private_mb": 2.83203125,
+       "threads": 3
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.31728171441211955,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.828125,
+       "threads": 3
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 81.56037720966047,
+       "wakeups_per_min": 284.9841985761364
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.10479465173549161,
+       "wakeups_per_min": 3.999778225629985
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 14.63697926033926,
+       "wakeups_per_min": 403.9776007886285
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 31.43744873184947,
+       "wakeups_per_min": 652.963795334095
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 20.75104780569569,
+       "wakeups_per_min": 69.99611894852474
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.2823841886548149,
+       "wakeups_per_min": 5.9996673384449775
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.9983345227611875,
+       "wakeups_per_min": 127.99290322015952
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 12.24441931580682,
+       "wakeups_per_min": 288.9839768017664
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 16.837765939754924,
+       "wakeups_per_min": 599.9667338444978
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.612710657611341,
+       "wakeups_per_min": 63.99645161007976
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.299661653594292,
+       "wakeups_per_min": 67.99622983570974
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798235847.331645
+    },
+    "hover": {
+     "seconds": 15.002913000000035,
+     "metrics": {
+      "cpu_ms_per_min": 130811.969357153,
+      "wakeups_per_min": 75425.35239656441,
+      "private_mb": 58.33203125,
+      "working_set_mb": 106.359375,
+      "handles": 1121,
+      "threads": 39,
+      "processes": 3,
+      "gpu_ms_per_min": 36875.988937866394,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 130798.70313222121,
+       "wakeups_per_min": 74993.43627467529,
+       "private_mb": 52.5546875,
+       "threads": 29
+      },
+      "guardian": {
+       "cpu_ms_per_min": 12.44118484640203,
+       "wakeups_per_min": 419.91845183665237,
+       "private_mb": 2.890625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.8250400853818268,
+       "wakeups_per_min": 11.997670052475781,
+       "private_mb": 2.88671875,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 1052.6855499762075,
+       "wakeups_per_min": 6222.791533884106
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 129540.67148511039,
+       "wakeups_per_min": 60544.24230814362
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 6.235981576384016,
+       "wakeups_per_min": 399.92233508252605
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.7106601408021954,
+       "wakeups_per_min": 55.98912691155365
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 39.98703420978996,
+       "wakeups_per_min": 1227.761568703355
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 19.467814111670503,
+       "wakeups_per_min": 103.97980712145677
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.8182401732591216,
+       "wakeups_per_min": 31.993786806602085
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.269562332659091,
+       "wakeups_per_min": 119.97670052475782
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 9.089039222912627,
+       "wakeups_per_min": 279.94563455776824
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 104.55768103085512,
+       "wakeups_per_min": 5834.866868854056
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.2701493308366205,
+       "wakeups_per_min": 55.98912691155365
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 14.75593254890051,
+       "wakeups_per_min": 115.97747717393256
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798235910.3390296
+    },
+    "low": {
+     "seconds": 30.003045199999974,
+     "metrics": {
+      "cpu_ms_per_min": 211.1577671574977,
+      "wakeups_per_min": 3055.6898271112855,
+      "private_mb": 58.2890625,
+      "working_set_mb": 90.99609375,
+      "handles": 1121,
+      "threads": 38,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 199.18518199245955,
+       "wakeups_per_min": 2649.7310346351132,
+       "private_mb": 52.51171875,
+       "threads": 28
+      },
+      "guardian": {
+       "cpu_ms_per_min": 11.97258516503814,
+       "wakeups_per_min": 405.9587924761721,
+       "private_mb": 2.890625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.88671875,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 80.69481124994087,
+       "wakeups_per_min": 275.9719870035062
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.3071675877764176,
+       "wakeups_per_min": 3.9995940145435673
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 11.088275852827953,
+       "wakeups_per_min": 407.95858948344386
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.06739223473966284,
+       "wakeups_per_min": 5.9993910218153506
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 30.656897365530405,
+       "wakeups_per_min": 633.9356513051554
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 20.548516653900815,
+       "wakeups_per_min": 63.99350423269708
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.2205777639696438,
+       "wakeups_per_min": 5.9993910218153506
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.8509132327152775,
+       "wakeups_per_min": 121.9876174435788
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 12.001774806101137,
+       "wakeups_per_min": 289.9705660544086
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 20.61750271761122,
+       "wakeups_per_min": 711.927734588755
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.4474516872552226,
+       "wakeups_per_min": 61.9937072254253
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.179059001903623,
+       "wakeups_per_min": 65.99330123996886
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798235928.345986
+    },
+    "on": {
+     "seconds": 30.003108699999984,
+     "metrics": {
+      "cpu_ms_per_min": 234.16213056291141,
+      "wakeups_per_min": 4099.575188353734,
+      "private_mb": 58.24609375,
+      "working_set_mb": 78.6796875,
+      "handles": 1121,
+      "threads": 38,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 223.8601988538309,
+       "wakeups_per_min": 3693.6172550679744,
+       "private_mb": 52.46875,
+       "threads": 28
+      },
+      "guardian": {
+       "cpu_ms_per_min": 10.301931709080513,
+       "wakeups_per_min": 405.95793328576,
+       "private_mb": 2.890625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.88671875,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 84.7656192315641,
+       "wakeups_per_min": 435.95482490786054
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.05219412922073496,
+       "wakeups_per_min": 1.9997927748066997
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 11.558800697710325,
+       "wakeups_per_min": 399.9585549613399
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 58.20437467792632,
+       "wakeups_per_min": 1641.8298681163005
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 19.284800566100248,
+       "wakeups_per_min": 63.99336879381439
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.663525999639163,
+       "wakeups_per_min": 123.98715203801538
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 11.621991376183898,
+       "wakeups_per_min": 293.9695378965849
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 15.994734714029706,
+       "wakeups_per_min": 603.9374179916233
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5358408510515453,
+       "wakeups_per_min": 59.99378324420099
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.078244942748094,
+       "wakeups_per_min": 67.99295434342778
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798235964.3534725
+    }
+   }
+  },
+  {
+   "side": "head",
+   "repeat": 1,
+   "scenarios": {
+    "idle": {
+     "seconds": 60.00318170000003,
+     "metrics": {
+      "cpu_ms_per_min": 211.32669277319405,
+      "wakeups_per_min": 2924.8449003496744,
+      "private_mb": 57.79296875,
+      "working_set_mb": 106.94921875,
+      "handles": 1123,
+      "threads": 36,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 194.76036709758756,
+       "wakeups_per_min": 2521.8662696348306,
+       "private_mb": 52.12890625,
+       "threads": 30
+      },
+      "guardian": {
+       "cpu_ms_per_min": 16.183745809095974,
+       "wakeups_per_min": 402.97863071484403,
+       "private_mb": 2.8359375,
+       "threads": 3
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.3825798665105168,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.828125,
+       "threads": 3
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 82.1003439673036,
+       "wakeups_per_min": 279.98515285398594
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.11539411196737323,
+       "wakeups_per_min": 3.999787897914085
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 9.085720818782328,
+       "wakeups_per_min": 402.97863071484403
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 30.986453142037035,
+       "wakeups_per_min": 638.966116691775
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 19.945742002378097,
+       "wakeups_per_min": 70.996235187975
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.29968364602610903,
+       "wakeups_per_min": 3.999787897914085
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.869350539579222,
+       "wakeups_per_min": 123.99342483533663
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 11.660280365058794,
+       "wakeups_per_min": 274.98541798159334
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 16.856102682096157,
+       "wakeups_per_min": 597.9682907381557
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5180196560308776,
+       "wakeups_per_min": 60.996765443189794
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.25549662085707,
+       "wakeups_per_min": 62.99665939214684
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236022.5611815
+    },
+    "hover": {
+     "seconds": 15.003169599999978,
+     "metrics": {
+      "cpu_ms_per_min": 118549.03801827895,
+      "wakeups_per_min": 82030.66637332432,
+      "private_mb": 58.0078125,
+      "working_set_mb": 106.18359375,
+      "handles": 1123,
+      "threads": 40,
+      "processes": 3,
+      "gpu_ms_per_min": 33410.917693384836,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 118536.83219375306,
+       "wakeups_per_min": 81614.75425832697,
+       "private_mb": 52.234375,
+       "threads": 30
+      },
+      "guardian": {
+       "cpu_ms_per_min": 11.220433361957483,
+       "wakeups_per_min": 407.91380509355895,
+       "private_mb": 2.890625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.9853911639449656,
+       "wakeups_per_min": 7.998309903795273,
+       "private_mb": 2.8828125,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 1013.4150543285917,
+       "wakeups_per_min": 6098.711301643896
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 117309.46753176191,
+       "wakeups_per_min": 66909.86150019936
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 6.618211697238497,
+       "wakeups_per_min": 395.916340237866
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.5542834925356244,
+       "wakeups_per_min": 47.98985942277164
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 40.739397657007345,
+       "wakeups_per_min": 1323.7202890781177
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 17.99259557927221,
+       "wakeups_per_min": 87.981408941748
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.6770572414575758,
+       "wakeups_per_min": 15.996619807590546
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.66663683002665,
+       "wakeups_per_min": 131.972113412622
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 9.313640594310973,
+       "wakeups_per_min": 299.93662139232276
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 113.39083020847953,
+       "wakeups_per_min": 6046.722287269226
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.2661299929603438,
+       "wakeups_per_min": 71.98478913415745
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 15.114011239327635,
+       "wakeups_per_min": 183.96112778729128
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236085.5685782
+    },
+    "low": {
+     "seconds": 30.003902299999936,
+     "metrics": {
+      "cpu_ms_per_min": 204.69817939831336,
+      "wakeups_per_min": 3105.596034419836,
+      "private_mb": 57.9765625,
+      "working_set_mb": 90.4453125,
+      "handles": 1123,
+      "threads": 39,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 192.14321312280939,
+       "wakeups_per_min": 2693.6496190363937,
+       "private_mb": 52.203125,
+       "threads": 29
+      },
+      "guardian": {
+       "cpu_ms_per_min": 12.554966275503977,
+       "wakeups_per_min": 411.9464153834425,
+       "private_mb": 2.890625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.8828125,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 77.92266377147259,
+       "wakeups_per_min": 269.96488386779004
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.2725646997756077,
+       "wakeups_per_min": 3.9994797610042965
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 11.590094864424989,
+       "wakeups_per_min": 405.94719574193607
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.06399167617606874,
+       "wakeups_per_min": 5.9992196415064445
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 30.07628654423504,
+       "wakeups_per_min": 677.9118194902283
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 18.716965975788618,
+       "wakeups_per_min": 75.99011545908164
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.21217270944760774,
+       "wakeups_per_min": 5.9992196415064445
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.8632254040186673,
+       "wakeups_per_min": 115.9849130691246
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 11.675682344741997,
+       "wakeups_per_min": 269.96488386779004
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 18.436203575008268,
+       "wakeups_per_min": 727.905316502782
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.4200163675867299,
+       "wakeups_per_min": 59.99219641506445
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.273075485666103,
+       "wakeups_per_min": 73.99037557857949
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236103.5764573
+    },
+    "on": {
+     "seconds": 30.002891999999974,
+     "metrics": {
+      "cpu_ms_per_min": 237.3017026982946,
+      "wakeups_per_min": 4229.592267305436,
+      "private_mb": 58.0625,
+      "working_set_mb": 81.44921875,
+      "handles": 1123,
+      "threads": 39,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 224.42954835055306,
+       "wakeups_per_min": 3823.631401932857,
+       "private_mb": 52.2890625,
+       "threads": 29
+      },
+      "guardian": {
+       "cpu_ms_per_min": 12.872154347741537,
+       "wakeups_per_min": 405.96086537257844,
+       "private_mb": 2.890625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.8828125,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 84.11068911015538,
+       "wakeups_per_min": 423.9591303398356
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.050995084073895317,
+       "wakeups_per_min": 1.9998072185841302
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 11.424896328745845,
+       "wakeups_per_min": 399.96144371682607
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 64.1728060373378,
+       "wakeups_per_min": 1743.8318946053616
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 18.073658315671207,
+       "wakeups_per_min": 77.99248152478108
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.5935504439868167,
+       "wakeups_per_min": 129.98746920796847
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 11.3609078901435,
+       "wakeups_per_min": 311.96992609912434
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 14.90875385930209,
+       "wakeups_per_min": 603.9417800124073
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.406865918957463,
+       "wakeups_per_min": 65.9936382132763
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 11.67767473440523,
+       "wakeups_per_min": 63.99383099469217
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236139.584528
+    }
+   }
+  },
+  {
+   "side": "head",
+   "repeat": 2,
+   "scenarios": {
+    "idle": {
+     "seconds": 60.003475200000025,
+     "metrics": {
+      "cpu_ms_per_min": 225.40836306872038,
+      "wakeups_per_min": 2986.8270029799864,
+      "private_mb": 58.10546875,
+      "working_set_mb": 106.375,
+      "handles": 1125,
+      "threads": 39,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 212.10233213615834,
+       "wakeups_per_min": 2583.85034338811,
+       "private_mb": 52.40625,
+       "threads": 32
+      },
+      "guardian": {
+       "cpu_ms_per_min": 13.109741839376696,
+       "wakeups_per_min": 402.9766595918763,
+       "private_mb": 2.828125,
+       "threads": 3
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.1962890931853374,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.87109375,
+       "threads": 4
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 83.89514503048792,
+       "wakeups_per_min": 299.9826250063595
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.118493136877512,
+       "wakeups_per_min": 3.999768333418127
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 15.599699701140608,
+       "wakeups_per_min": 401.97671750852174
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 34.42761843307994,
+       "wakeups_per_min": 649.9623541804456
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 21.321366761352426,
+       "wakeups_per_min": 70.99588791817175
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.2737838342739089,
+       "wakeups_per_min": 3.999768333418127
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 3.0479228479758245,
+       "wakeups_per_min": 121.99293416925288
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 13.039740500942045,
+       "wakeups_per_min": 298.982682923005
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 18.903106981042107,
+       "wakeups_per_min": 599.965250012719
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5523083953824848,
+       "wakeups_per_min": 60.99646708462644
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.672810150959318,
+       "wakeups_per_min": 70.99588791817175
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236197.8084013
+    },
+    "hover": {
+     "seconds": 15.00309500000003,
+     "metrics": {
+      "cpu_ms_per_min": 124366.6334309115,
+      "wakeups_per_min": 70681.41606781787,
+      "private_mb": 57.48046875,
+      "working_set_mb": 106.48046875,
+      "handles": 1125,
+      "threads": 42,
+      "processes": 3,
+      "gpu_ms_per_min": 35249.243655202044,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 124353.96923502043,
+       "wakeups_per_min": 70265.50188477764,
+       "private_mb": 51.6953125,
+       "threads": 32
+      },
+      "guardian": {
+       "cpu_ms_per_min": 11.573621221146976,
+       "wakeups_per_min": 407.91583336638126,
+       "private_mb": 2.88671875,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 1.090574669926693,
+       "wakeups_per_min": 7.998349673850613,
+       "private_mb": 2.8984375,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 1141.681670303494,
+       "wakeups_per_min": 6294.701193320432
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 122978.88486368995,
+       "wakeups_per_min": 56068.43121369279
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 7.325291321721625,
+       "wakeups_per_min": 399.91748369253065
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.9718010258870393,
+       "wakeups_per_min": 55.98844771695429
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 49.75134018713666,
+       "wakeups_per_min": 1255.7408987945462
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 22.596537889181896,
+       "wakeups_per_min": 107.97772059698327
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.7346496499545307,
+       "wakeups_per_min": 15.996699347701226
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.7238339760929327,
+       "wakeups_per_min": 139.97111929238574
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 10.570215006140383,
+       "wakeups_per_min": 299.938112769398
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 116.62158114821946,
+       "wakeups_per_min": 5450.875302729192
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.434508327444839,
+       "wakeups_per_min": 63.9867973908049
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 14.569799619840198,
+       "wakeups_per_min": 111.97689543390858
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236260.816255
+    },
+    "low": {
+     "seconds": 30.00315360000002,
+     "metrics": {
+      "cpu_ms_per_min": 221.29113926218946,
+      "wakeups_per_min": 3083.6758439952773,
+      "private_mb": 57.328125,
+      "working_set_mb": 92.59765625,
+      "handles": 1123,
+      "threads": 38,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 207.27421749758471,
+       "wakeups_per_min": 2679.71830801146,
+       "private_mb": 51.54296875,
+       "threads": 28
+      },
+      "guardian": {
+       "cpu_ms_per_min": 14.016921764604742,
+       "wakeups_per_min": 403.95753598381714,
+       "private_mb": 2.88671875,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.8984375,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 81.9727851779869,
+       "wakeups_per_min": 275.9709899295384
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 13.836148779787564,
+       "wakeups_per_min": 403.95753598381714
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.28297102450192885,
+       "wakeups_per_min": 3.999579564196209
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.06779333581415396,
+       "wakeups_per_min": 5.999369346294314
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 33.42769640412871,
+       "wakeups_per_min": 649.931679181884
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 20.12768155870005,
+       "wakeups_per_min": 65.99306280923744
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.2659712706840009,
+       "wakeups_per_min": 5.999369346294314
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.937290615677658,
+       "wakeups_per_min": 119.98738692588627
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 12.631072067621039,
+       "wakeups_per_min": 305.96783666101
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 21.640917710736396,
+       "wakeups_per_min": 715.9247419911214
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.4998400255684372,
+       "wakeups_per_min": 59.993693462943135
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 11.886153455129683,
+       "wakeups_per_min": 65.99306280923744
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236278.8233356
+    },
+    "on": {
+     "seconds": 30.0032776999999,
+     "metrics": {
+      "cpu_ms_per_min": 252.975155847061,
+      "wakeups_per_min": 4161.545323429794,
+      "private_mb": 57.33984375,
+      "working_set_mb": 78.6328125,
+      "handles": 1123,
+      "threads": 38,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 243.31901515913512,
+       "wakeups_per_min": 3759.5892398116353,
+       "private_mb": 51.5546875,
+       "threads": 28
+      },
+      "guardian": {
+       "cpu_ms_per_min": 9.656140687925868,
+       "wakeups_per_min": 401.95608361815886,
+       "private_mb": 2.88671875,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.8984375,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 86.27576871235092,
+       "wakeups_per_min": 445.95127684999716
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 13.181361851423695,
+       "wakeups_per_min": 403.955865128697
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.05839346604134048,
+       "wakeups_per_min": 1.9997815105381038
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 70.68308479775936,
+       "wakeups_per_min": 1663.8182167677023
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 19.986015932269748,
+       "wakeups_per_min": 71.99213437937173
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.8450913119717707,
+       "wakeups_per_min": 125.98623516390055
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 12.758009800372871,
+       "wakeups_per_min": 319.9650416860966
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 17.726057917086724,
+       "wakeups_per_min": 599.9344531614312
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.4788361160473456,
+       "wakeups_per_min": 61.993226826681216
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 12.993778340009545,
+       "wakeups_per_min": 63.99300833721932
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236314.8319807
+    }
+   }
+  },
+  {
+   "side": "base",
+   "repeat": 2,
+   "scenarios": {
+    "idle": {
+     "seconds": 60.00323119999996,
+     "metrics": {
+      "cpu_ms_per_min": 222.1917360833714,
+      "wakeups_per_min": 3008.8379640461785,
+      "private_mb": 58.01171875,
+      "working_set_mb": 106.609375,
+      "handles": 1121,
+      "threads": 36,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 207.58932408980561,
+       "wakeups_per_min": 2604.8597196212345,
+       "private_mb": 52.33203125,
+       "threads": 30
+      },
+      "guardian": {
+       "cpu_ms_per_min": 14.075039777984694,
+       "wakeups_per_min": 403.97824442494385,
+       "private_mb": 2.84765625,
+       "threads": 3
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.5273722155811037,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.83203125,
+       "threads": 3
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 82.28126340974079,
+       "wakeups_per_min": 304.98357561784127
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.11319344190622717,
+       "wakeups_per_min": 3.999784598266771
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 15.387371261724727,
+       "wakeups_per_min": 403.97824442494385
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 32.60625637106331,
+       "wakeups_per_min": 653.964781816617
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 21.4614432282032,
+       "wakeups_per_min": 74.99596121750196
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.2844854499262615,
+       "wakeups_per_min": 3.999784598266771
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 3.072534456736123,
+       "wakeups_per_min": 123.9933225462699
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 12.742011026735161,
+       "wakeups_per_min": 293.9841679726077
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 18.37480706555967,
+       "wakeups_per_min": 603.9674743382824
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5684159207826263,
+       "wakeups_per_min": 61.99666127313495
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.401480134621618,
+       "wakeups_per_min": 74.99596121750196
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236373.0480883
+    },
+    "hover": {
+     "seconds": 15.003111900000022,
+     "metrics": {
+      "cpu_ms_per_min": 126266.33969733879,
+      "wakeups_per_min": 73464.75900109754,
+      "private_mb": 58.6015625,
+      "working_set_mb": 106.66015625,
+      "handles": 1123,
+      "threads": 40,
+      "processes": 3,
+      "gpu_ms_per_min": 34743.98525164333,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 126254.0342563889,
+       "wakeups_per_min": 73048.84528655675,
+       "private_mb": 52.8046875,
+       "threads": 30
+      },
+      "guardian": {
+       "cpu_ms_per_min": 11.314048781276492,
+       "wakeups_per_min": 407.915373876535,
+       "private_mb": 2.90625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.9913921686158286,
+       "wakeups_per_min": 7.998340664245784,
+       "private_mb": 2.890625,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 1194.248994570457,
+       "wakeups_per_min": 6602.630218334895
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 124819.31309162325,
+       "wakeups_per_min": 58223.920865377186
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 6.865376941565333,
+       "wakeups_per_min": 383.92035188379765
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.7430461558109243,
+       "wakeups_per_min": 51.9892143175976
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 49.57050809006491,
+       "wakeups_per_min": 1287.7328469435713
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 23.699887535661556,
+       "wakeups_per_min": 119.97510996368676
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.7526435484030375,
+       "wakeups_per_min": 15.996681328491569
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.667451233063333,
+       "wakeups_per_min": 135.97179129217832
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 11.405240956538568,
+       "wakeups_per_min": 315.9344562377085
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 122.29907159423709,
+       "wakeups_per_min": 5702.816893607244
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.365719749444877,
+       "wakeups_per_min": 67.98589564608916
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 14.884913516673858,
+       "wakeups_per_min": 139.97096162430122
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236436.055509
+    },
+    "low": {
+     "seconds": 30.003112999999985,
+     "metrics": {
+      "cpu_ms_per_min": 215.84357335606256,
+      "wakeups_per_min": 3113.6769041265834,
+      "private_mb": 58.53125,
+      "working_set_mb": 92.01171875,
+      "handles": 1121,
+      "threads": 38,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 205.54664876734827,
+       "wakeups_per_min": 2715.718198974888,
+       "private_mb": 52.734375,
+       "threads": 28
+      },
+      "guardian": {
+       "cpu_ms_per_min": 10.296924588714294,
+       "wakeups_per_min": 397.95870515169565,
+       "private_mb": 2.90625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.890625,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 81.68051581056649,
+       "wakeups_per_min": 299.9688732299213
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 13.377005595307999,
+       "wakeups_per_min": 401.9582901280946
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.27597059303543814,
+       "wakeups_per_min": 3.999584976398951
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.06039357907640627,
+       "wakeups_per_min": 5.999377464598426
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 32.3832390828917,
+       "wakeups_per_min": 647.93276617663
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 21.274990362085106,
+       "wakeups_per_min": 81.9914920161785
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.207977648436656,
+       "wakeups_per_min": 5.999377464598426
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.836704874174867,
+       "wakeups_per_min": 113.98817182737011
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 12.226132721710096,
+       "wakeups_per_min": 317.9670056237166
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 20.642057580242152,
+       "wakeups_per_min": 713.9259182872128
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5308372980362515,
+       "wakeups_per_min": 57.99398215778479
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.078442585441316,
+       "wakeups_per_min": 63.99335962238322
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236454.0626585
+    },
+    "on": {
+     "seconds": 30.002873499999964,
+     "metrics": {
+      "cpu_ms_per_min": 235.99136129205675,
+      "wakeups_per_min": 4159.601579495382,
+      "private_mb": 57.5546875,
+      "working_set_mb": 80.51953125,
+      "handles": 1122,
+      "threads": 38,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 224.99621413573544,
+       "wakeups_per_min": 3757.640080707607,
+       "private_mb": 51.7578125,
+       "threads": 28
+      },
+      "guardian": {
+       "cpu_ms_per_min": 10.9951471563213,
+       "wakeups_per_min": 401.96149878777493,
+       "private_mb": 2.90625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.890625,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 84.77547083190981,
+       "wakeups_per_min": 447.95709317642576
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 11.881855752921616,
+       "wakeups_per_min": 403.9613072394554
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.05939492728870099,
+       "wakeups_per_min": 1.9998084516804722
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 59.10412617495847,
+       "wakeups_per_min": 1647.842164184709
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 20.282655872862822,
+       "wakeups_per_min": 81.99214651889936
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.937314956185532,
+       "wakeups_per_min": 123.98812400418927
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 11.400907983030372,
+       "wakeups_per_min": 323.9689691722365
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 15.716691059027701,
+       "wakeups_per_min": 597.9427270524611
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5754477116178465,
+       "wakeups_per_min": 59.994253550414165
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.092547955196705,
+       "wakeups_per_min": 67.99348735713605
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236490.0703652
+    }
+   }
+  },
+  {
+   "side": "base",
+   "repeat": 3,
+   "scenarios": {
+    "idle": {
+     "seconds": 60.00311920000013,
+     "metrics": {
+      "cpu_ms_per_min": 207.72780377444658,
+      "wakeups_per_min": 2985.8447758829116,
+      "private_mb": 58.3984375,
+      "working_set_mb": 107.4375,
+      "handles": 1121,
+      "threads": 36,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 193.87252637538242,
+       "wakeups_per_min": 2582.8657254204822,
+       "private_mb": 52.69921875,
+       "threads": 29
+      },
+      "guardian": {
+       "cpu_ms_per_min": 13.69078518005031,
+       "wakeups_per_min": 402.9790504624291,
+       "private_mb": 2.83203125,
+       "threads": 3
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.16449221901386515,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.8671875,
+       "threads": 4
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 79.08138612588368,
+       "wakeups_per_min": 313.9836770352425
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.08999532144322239,
+       "wakeups_per_min": 3.9997920641432168
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 13.333010251070894,
+       "wakeups_per_min": 400.9791544303575
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 30.24403210495558,
+       "wakeups_per_min": 635.9669381987715
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 19.472287777707624,
+       "wakeups_per_min": 65.99656905836308
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.2988843079179068,
+       "wakeups_per_min": 4.999740080179021
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.8112552389598156,
+       "wakeups_per_min": 120.99370994033231
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 11.939181710029818,
+       "wakeups_per_min": 305.9840929069561
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 16.161659423990695,
+       "wakeups_per_min": 599.9688096214825
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5069197342260185,
+       "wakeups_per_min": 63.99667302629147
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 12.954525689933478,
+       "wakeups_per_min": 65.99656905836308
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236548.2783267
+    },
+    "hover": {
+     "seconds": 15.002998499999876,
+     "metrics": {
+      "cpu_ms_per_min": 125398.61261703073,
+      "wakeups_per_min": 69370.13291043178,
+      "private_mb": 57.90234375,
+      "working_set_mb": 106.70703125,
+      "handles": 1123,
+      "threads": 39,
+      "processes": 3,
+      "gpu_ms_per_min": 35443.68475497199,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 125386.75538174507,
+       "wakeups_per_min": 68954.21605221173,
+       "private_mb": 52.1171875,
+       "threads": 29
+      },
+      "guardian": {
+       "cpu_ms_per_min": 10.851836881135748,
+       "wakeups_per_min": 407.918457100429,
+       "private_mb": 2.890625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 1.005398404526124,
+       "wakeups_per_min": 7.998401119616255,
+       "private_mb": 2.89453125,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 998.1760840152974,
+       "wakeups_per_min": 5506.899170855791
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 124184.7060196406,
+       "wakeups_per_min": 55176.97012367274
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 5.95960990664535,
+       "wakeups_per_min": 387.92245430138837
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.7866409014853404,
+       "wakeups_per_min": 63.98720895693004
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 38.735061175601054,
+       "wakeups_per_min": 1163.767362904165
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 19.36733031966772,
+       "wakeups_per_min": 119.97601679424382
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.6830653042441464,
+       "wakeups_per_min": 11.997601679424383
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.708657306738766,
+       "wakeups_per_min": 143.9712201530926
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 8.923009818842681,
+       "wakeups_per_min": 291.9416408659933
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 107.2134016311535,
+       "wakeups_per_min": 5938.812831315069
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.3445293795785742,
+       "wakeups_per_min": 71.9856100765463
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 12.684264107438619,
+       "wakeups_per_min": 75.98481063635442
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236611.285825
+    },
+    "low": {
+     "seconds": 30.00351180000007,
+     "metrics": {
+      "cpu_ms_per_min": 213.75038515957374,
+      "wakeups_per_min": 3031.645115622758,
+      "private_mb": 57.859375,
+      "working_set_mb": 91.41796875,
+      "handles": 1121,
+      "threads": 38,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 199.6796293546674,
+       "wakeups_per_min": 2633.691700049586,
+       "private_mb": 52.07421875,
+       "threads": 28
+      },
+      "guardian": {
+       "cpu_ms_per_min": 14.070755804906339,
+       "wakeups_per_min": 397.9534155731721,
+       "private_mb": 2.890625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.89453125,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 80.3659929731952,
+       "wakeups_per_min": 265.96886568458234
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.2703681966156986,
+       "wakeups_per_min": 3.9995318148057497
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 12.248562331213357,
+       "wakeups_per_min": 399.953181480575
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.06579199022321446,
+       "wakeups_per_min": 5.999297722208625
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 31.48971597101323,
+       "wakeups_per_min": 627.9264949245027
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 19.87327532930516,
+       "wakeups_per_min": 69.99180675910063
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.2711677948483196,
+       "wakeups_per_min": 7.999063629611499
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.943455901301802,
+       "wakeups_per_min": 119.98595444417249
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 12.004193402371447,
+       "wakeups_per_min": 287.966290666014
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 20.006860616310693,
+       "wakeups_per_min": 713.9164289428263
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5102261405088822,
+       "wakeups_per_min": 63.992509036891995
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 12.942085153595096,
+       "wakeups_per_min": 65.99227494429488
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236629.2932959
+    },
+    "on": {
+     "seconds": 30.003002400000014,
+     "metrics": {
+      "cpu_ms_per_min": 238.83230259381887,
+      "wakeups_per_min": 4085.591114041305,
+      "private_mb": 59.61328125,
+      "working_set_mb": 77.87109375,
+      "handles": 1121,
+      "threads": 38,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 228.23396342968562,
+       "wakeups_per_min": 3677.6319425951833,
+       "private_mb": 53.828125,
+       "threads": 28
+      },
+      "guardian": {
+       "cpu_ms_per_min": 10.598339164133243,
+       "wakeups_per_min": 407.9591714461215,
+       "private_mb": 2.890625,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.89453125,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 85.5386396011151,
+       "wakeups_per_min": 395.96037228594145
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.0637940777383147,
+       "wakeups_per_min": 1.9997998600300073
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 12.00680298165374,
+       "wakeups_per_min": 405.9593715860915
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 60.31434971830851,
+       "wakeups_per_min": 1655.8342841048461
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 19.559445418283424,
+       "wakeups_per_min": 71.99279496108026
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.9237050843470835,
+       "wakeups_per_min": 125.98739118189046
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 11.866418726225277,
+       "wakeups_per_min": 293.9705794244111
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 16.610541006886532,
+       "wakeups_per_min": 603.9395577290622
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5298468929229556,
+       "wakeups_per_min": 59.99399580090022
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 12.65773475473779,
+       "wakeups_per_min": 61.993795660930225
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236665.3015132
+    }
+   }
+  },
+  {
+   "side": "head",
+   "repeat": 3,
+   "scenarios": {
+    "idle": {
+     "seconds": 60.00324660000001,
+     "metrics": {
+      "cpu_ms_per_min": 214.37920155927722,
+      "wakeups_per_min": 3011.8370294983333,
+      "private_mb": 58.109375,
+      "working_set_mb": 106.4453125,
+      "handles": 1119,
+      "threads": 36,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 199.81168741917767,
+       "wakeups_per_min": 2605.8589969696736,
+       "private_mb": 52.4375,
+       "threads": 30
+      },
+      "guardian": {
+       "cpu_ms_per_min": 14.105138542910298,
+       "wakeups_per_min": 405.9780325286598,
+       "private_mb": 2.83984375,
+       "threads": 3
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.4623755971892557,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.83203125,
+       "threads": 3
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 80.54604381073426,
+       "wakeups_per_min": 298.9838219853923
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.11649331133891111,
+       "wakeups_per_min": 3.999783571710934
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 14.027046081282302,
+       "wakeups_per_min": 401.97824895694885
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 31.491686970950507,
+       "wakeups_per_min": 642.9652091525327
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 20.213804921308466,
+       "wakeups_per_min": 75.99588786250774
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.29278384929950446,
+       "wakeups_per_min": 3.999783571710934
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.8841463271319148,
+       "wakeups_per_min": 121.99339893718349
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 12.372931039992642,
+       "wakeups_per_min": 318.982739843947
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 17.25976445627162,
+       "wakeups_per_min": 603.967319328351
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5296175405612897,
+       "wakeups_per_min": 59.99675357566401
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.060993962991082,
+       "wakeups_per_min": 72.99605018372455
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236723.50931
+    },
+    "hover": {
+     "seconds": 15.002976499999932,
+     "metrics": {
+      "cpu_ms_per_min": 129910.93374870089,
+      "wakeups_per_min": 75309.05617295376,
+      "private_mb": 58.49609375,
+      "working_set_mb": 106.4453125,
+      "handles": 1119,
+      "threads": 40,
+      "processes": 3,
+      "gpu_ms_per_min": 35678.79158164287,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 129898.11589465573,
+       "wakeups_per_min": 74869.14346629851,
+       "private_mb": 52.7109375,
+       "threads": 30
+      },
+      "guardian": {
+       "cpu_ms_per_min": 11.828848447843315,
+       "wakeups_per_min": 427.915087382829,
+       "private_mb": 2.8984375,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.9890055973211019,
+       "wakeups_per_min": 11.997619272415765,
+       "private_mb": 2.88671875,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 1228.4222662691138,
+       "wakeups_per_min": 6830.644572428709
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 128418.72624224093,
+       "wakeups_per_min": 59524.188416878744
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 7.44892096128472,
+       "wakeups_per_min": 395.92143598972024
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.4703026701101684,
+       "wakeups_per_min": 27.994444968970118
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 51.17783844759608,
+       "wakeups_per_min": 1223.757165786408
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 21.549725356997143,
+       "wakeups_per_min": 67.986509210356
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.6582684530973971,
+       "wakeups_per_min": 11.997619272415765
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.728654229715958,
+       "wakeups_per_min": 135.973018420712
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 10.861453354265594,
+       "wakeups_per_min": 287.9428625379784
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 134.59568156076472,
+       "wakeups_per_min": 6210.767576687228
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.349736789725846,
+       "wakeups_per_min": 63.98730278621741
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 14.51271957634598,
+       "wakeups_per_min": 87.98254133104894
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236786.5169475
+    },
+    "low": {
+     "seconds": 30.003308600000082,
+     "metrics": {
+      "cpu_ms_per_min": 233.70141152058937,
+      "wakeups_per_min": 3069.6614572700737,
+      "private_mb": 58.4375,
+      "working_set_mb": 91.3828125,
+      "handles": 1119,
+      "threads": 38,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 219.45478627731245,
+       "wakeups_per_min": 2657.706890366077,
+       "private_mb": 52.65234375,
+       "threads": 28
+      },
+      "guardian": {
+       "cpu_ms_per_min": 14.246625243276917,
+       "wakeups_per_min": 411.9545669039969,
+       "private_mb": 2.8984375,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.88671875,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 84.03872702642896,
+       "wakeups_per_min": 279.9691231386387
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.7009226975720918,
+       "wakeups_per_min": 3.9995589019805524
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 14.335214856690932,
+       "wakeups_per_min": 401.9556696490455
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.06159259082564658,
+       "wakeups_per_min": 5.999338352970828
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 35.85864696427029,
+       "wakeups_per_min": 649.9283215718398
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 21.314246395231606,
+       "wakeups_per_min": 77.99139858862077
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.26517106333373763,
+       "wakeups_per_min": 5.999338352970828
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 3.0458620789425144,
+       "wakeups_per_min": 119.98676705941658
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 13.34152475562629,
+       "wakeups_per_min": 269.9702258836873
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 25.017443528959085,
+       "wakeups_per_min": 713.9212640035286
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.510435114061304,
+       "wakeups_per_min": 59.99338352970829
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.91306649877193,
+       "wakeups_per_min": 67.9925013336694
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236804.5238354
+    },
+    "on": {
+     "seconds": 30.00277649999998,
+     "metrics": {
+      "cpu_ms_per_min": 265.5648195106232,
+      "wakeups_per_min": 4119.618729286607,
+      "private_mb": 58.4375,
+      "working_set_mb": 78.05859375,
+      "handles": 1119,
+      "threads": 38,
+      "processes": 3,
+      "gpu_ms_per_min": 0.0,
+      "gpu_mb": 22.375
+     },
+     "by_process": {
+      "dock": {
+       "cpu_ms_per_min": 254.6936299535464,
+       "wakeups_per_min": 3715.656116026464,
+       "private_mb": 52.65234375,
+       "threads": 28
+      },
+      "guardian": {
+       "cpu_ms_per_min": 10.871189557076761,
+       "wakeups_per_min": 403.96261326014303,
+       "private_mb": 2.8984375,
+       "threads": 5
+      },
+      "key helper": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0,
+       "private_mb": 2.88671875,
+       "threads": 5
+      }
+     },
+     "by_thread": {
+      "main": {
+       "cpu_ms_per_min": 88.23443713859018,
+       "wakeups_per_min": 419.9611325971784
+      },
+      "(unnamed)": {
+       "cpu_ms_per_min": 0.0491949847545462,
+       "wakeups_per_min": 1.9998149171294208
+      },
+      "lucent-float-top": {
+       "cpu_ms_per_min": 14.226685631492888,
+       "wakeups_per_min": 401.96279834301356
+      },
+      "lucent-minbutton": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-sentinel": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-watch": {
+       "cpu_ms_per_min": 75.5734001348222,
+       "wakeups_per_min": 1665.8458259688075
+      },
+      "lucent-preview-actions": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-apps": {
+       "cpu_ms_per_min": 21.015856985517665,
+       "wakeups_per_min": 65.99389226527089
+      },
+      "lucent-icons": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-pictures": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-volume-keys": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-providers": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-poll": {
+       "cpu_ms_per_min": 2.841936516525782,
+       "wakeups_per_min": 121.98870994489467
+      },
+      "lucent-act": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-tray-host": {
+       "cpu_ms_per_min": 12.882609717552311,
+       "wakeups_per_min": 305.9716823208014
+      },
+      "lucent-cursor-0": {
+       "cpu_ms_per_min": 19.249617523398992,
+       "wakeups_per_min": 601.9442900559557
+      },
+      "lucent-winkey": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      },
+      "lucent-audio": {
+       "cpu_ms_per_min": 1.5810524409309534,
+       "wakeups_per_min": 61.99426243101205
+      },
+      "lucent-media": {
+       "cpu_ms_per_min": 13.682734433344228,
+       "wakeups_per_min": 67.99370718240031
+      },
+      "lucent-drop": {
+       "cpu_ms_per_min": 0.0,
+       "wakeups_per_min": 0.0
+      }
+     },
+     "started": 1798236840.5326478
+    }
+   }
+  }
+ ],
+ "summary": {
+  "idle": {
+   "cpu_ms_per_min": {
+    "base": {
+     "median": 216.05070060096253,
+     "min": 207.72780377444658,
+     "max": 222.1917360833714
+    },
+    "head": {
+     "median": 214.37920155927722,
+     "min": 211.32669277319405,
+     "max": 225.40836306872038
+    },
+    "delta_pct": -0.7736605514519964,
+    "verdict": "same"
+   },
+   "wakeups_per_min": {
+    "base": {
+     "median": 2985.8447758829116,
+     "min": 2972.8351661994866,
+     "max": 3008.8379640461785
+    },
+    "head": {
+     "median": 2986.8270029799864,
+     "min": 2924.8449003496744,
+     "max": 3011.8370294983333
+    },
+    "delta_pct": 0.03289612055551145,
+    "verdict": "same"
+   },
+   "private_mb": {
+    "base": {
+     "median": 58.01171875,
+     "min": 57.921875,
+     "max": 58.3984375
+    },
+    "head": {
+     "median": 58.10546875,
+     "min": 57.79296875,
+     "max": 58.109375
+    },
+    "delta_pct": 0.16160527910578412,
+    "verdict": "same"
+   },
+   "working_set_mb": {
+    "base": {
+     "median": 106.8515625,
+     "min": 106.609375,
+     "max": 107.4375
+    },
+    "head": {
+     "median": 106.4453125,
+     "min": 106.375,
+     "max": 106.94921875
+    },
+    "delta_pct": -0.38020033633106676,
+    "verdict": "same"
+   },
+   "handles": {
+    "base": {
+     "median": 1121,
+     "min": 1121,
+     "max": 1121
+    },
+    "head": {
+     "median": 1123,
+     "min": 1119,
+     "max": 1125
+    },
+    "delta_pct": 0.17841213202497772,
+    "verdict": "same"
+   },
+   "threads": {
+    "base": {
+     "median": 36,
+     "min": 35,
+     "max": 36
+    },
+    "head": {
+     "median": 36,
+     "min": 36,
+     "max": 39
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "processes": {
+    "base": {
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    "head": {
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "gpu_ms_per_min": {
+    "base": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "head": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "gpu_mb": {
+    "base": {
+     "median": 22.375,
+     "min": 22.375,
+     "max": 22.375
+    },
+    "head": {
+     "median": 22.375,
+     "min": 22.375,
+     "max": 22.375
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "dock: cpu_ms_per_min": {
+    "base": {
+     "median": 202.0296775577039,
+     "min": 193.87252637538242,
+     "max": 207.58932408980561
+    },
+    "head": {
+     "median": 199.81168741917767,
+     "min": 194.76036709758756,
+     "max": 212.10233213615834
+    },
+    "delta_pct": -1.0978536249421713,
+    "verdict": "same"
+   },
+   "dock: wakeups_per_min": {
+    "base": {
+     "median": 2582.8657254204822,
+     "min": 2570.857454523673,
+     "max": 2604.8597196212345
+    },
+    "head": {
+     "median": 2583.85034338811,
+     "min": 2521.8662696348306,
+     "max": 2605.8589969696736
+    },
+    "delta_pct": 0.0381211441979843,
+    "verdict": "same"
+   },
+   "dock: private_mb": {
+    "base": {
+     "median": 52.33203125,
+     "min": 52.26171875,
+     "max": 52.69921875
+    },
+    "head": {
+     "median": 52.40625,
+     "min": 52.12890625,
+     "max": 52.4375
+    },
+    "delta_pct": 0.14182279614839144,
+    "verdict": "same"
+   },
+   "dock: threads": {
+    "base": {
+     "median": 29,
+     "min": 29,
+     "max": 30
+    },
+    "head": {
+     "median": 30,
+     "min": 30,
+     "max": 32
+    },
+    "delta_pct": 3.4482758620689653,
+    "verdict": "same"
+   },
+   "guardian: cpu_ms_per_min": {
+    "base": {
+     "median": 13.703741328846498,
+     "min": 13.69078518005031,
+     "max": 14.075039777984694
+    },
+    "head": {
+     "median": 14.105138542910298,
+     "min": 13.109741839376696,
+     "max": 16.183745809095974
+    },
+    "delta_pct": 2.929106763120638,
+    "verdict": "same"
+   },
+   "guardian: wakeups_per_min": {
+    "base": {
+     "median": 402.9790504624291,
+     "min": 401.9777116758135,
+     "max": 403.97824442494385
+    },
+    "head": {
+     "median": 402.97863071484403,
+     "min": 402.9766595918763,
+     "max": 405.9780325286598
+    },
+    "delta_pct": -0.00010416114301087316,
+    "verdict": "same"
+   },
+   "guardian: private_mb": {
+    "base": {
+     "median": 2.83203125,
+     "min": 2.83203125,
+     "max": 2.84765625
+    },
+    "head": {
+     "median": 2.8359375,
+     "min": 2.828125,
+     "max": 2.83984375
+    },
+    "delta_pct": 0.13793103448275862,
+    "verdict": "same"
+   },
+   "guardian: threads": {
+    "base": {
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    "head": {
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "key helper: cpu_ms_per_min": {
+    "base": {
+     "median": 0.31728171441211955,
+     "min": 0.16449221901386515,
+     "max": 0.5273722155811037
+    },
+    "head": {
+     "median": 0.3825798665105168,
+     "min": 0.1962890931853374,
+     "max": 0.4623755971892557
+    },
+    "delta_pct": 20.580496490125803,
+    "verdict": "same"
+   },
+   "key helper: wakeups_per_min": {
+    "base": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "head": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "key helper: private_mb": {
+    "base": {
+     "median": 2.83203125,
+     "min": 2.828125,
+     "max": 2.8671875
+    },
+    "head": {
+     "median": 2.83203125,
+     "min": 2.828125,
+     "max": 2.87109375
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "key helper: threads": {
+    "base": {
+     "median": 3,
+     "min": 3,
+     "max": 4
+    },
+    "head": {
+     "median": 3,
+     "min": 3,
+     "max": 4
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   }
+  },
+  "hover": {
+   "cpu_ms_per_min": {
+    "base": {
+     "median": 126266.33969733879,
+     "min": 125398.61261703073,
+     "max": 130811.969357153
+    },
+    "head": {
+     "median": 124366.6334309115,
+     "min": 118549.03801827895,
+     "max": 129910.93374870089
+    },
+    "delta_pct": -1.504523114379406,
+    "verdict": "same"
+   },
+   "wakeups_per_min": {
+    "base": {
+     "median": 73464.75900109754,
+     "min": 69370.13291043178,
+     "max": 75425.35239656441
+    },
+    "head": {
+     "median": 75309.05617295376,
+     "min": 70681.41606781787,
+     "max": 82030.66637332432
+    },
+    "delta_pct": 2.510451537489785,
+    "verdict": "same"
+   },
+   "private_mb": {
+    "base": {
+     "median": 58.33203125,
+     "min": 57.90234375,
+     "max": 58.6015625
+    },
+    "head": {
+     "median": 58.0078125,
+     "min": 57.48046875,
+     "max": 58.49609375
+    },
+    "delta_pct": -0.555815978035224,
+    "verdict": "same"
+   },
+   "working_set_mb": {
+    "base": {
+     "median": 106.66015625,
+     "min": 106.359375,
+     "max": 106.70703125
+    },
+    "head": {
+     "median": 106.4453125,
+     "min": 106.18359375,
+     "max": 106.48046875
+    },
+    "delta_pct": -0.20142830983336385,
+    "verdict": "same"
+   },
+   "handles": {
+    "base": {
+     "median": 1123,
+     "min": 1121,
+     "max": 1123
+    },
+    "head": {
+     "median": 1123,
+     "min": 1119,
+     "max": 1125
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "threads": {
+    "base": {
+     "median": 39,
+     "min": 39,
+     "max": 40
+    },
+    "head": {
+     "median": 40,
+     "min": 40,
+     "max": 42
+    },
+    "delta_pct": 2.564102564102564,
+    "verdict": "same"
+   },
+   "processes": {
+    "base": {
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    "head": {
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "gpu_ms_per_min": {
+    "base": {
+     "median": 35443.68475497199,
+     "min": 34743.98525164333,
+     "max": 36875.988937866394
+    },
+    "head": {
+     "median": 35249.243655202044,
+     "min": 33410.917693384836,
+     "max": 35678.79158164287
+    },
+    "delta_pct": -0.548591663406749,
+    "verdict": "same"
+   },
+   "gpu_mb": {
+    "base": {
+     "median": 22.375,
+     "min": 22.375,
+     "max": 22.375
+    },
+    "head": {
+     "median": 22.375,
+     "min": 22.375,
+     "max": 22.375
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "dock: cpu_ms_per_min": {
+    "base": {
+     "median": 126254.0342563889,
+     "min": 125386.75538174507,
+     "max": 130798.70313222121
+    },
+    "head": {
+     "median": 124353.96923502043,
+     "min": 118536.83219375306,
+     "max": 129898.11589465573
+    },
+    "delta_pct": -1.5049539070648121,
+    "verdict": "same"
+   },
+   "dock: wakeups_per_min": {
+    "base": {
+     "median": 73048.84528655675,
+     "min": 68954.21605221173,
+     "max": 74993.43627467529
+    },
+    "head": {
+     "median": 74869.14346629851,
+     "min": 70265.50188477764,
+     "max": 81614.75425832697
+    },
+    "delta_pct": 2.4918917918566343,
+    "verdict": "same"
+   },
+   "dock: private_mb": {
+    "base": {
+     "median": 52.5546875,
+     "min": 52.1171875,
+     "max": 52.8046875
+    },
+    "head": {
+     "median": 52.234375,
+     "min": 51.6953125,
+     "max": 52.7109375
+    },
+    "delta_pct": -0.6094841682770923,
+    "verdict": "same"
+   },
+   "dock: threads": {
+    "base": {
+     "median": 29,
+     "min": 29,
+     "max": 30
+    },
+    "head": {
+     "median": 30,
+     "min": 30,
+     "max": 32
+    },
+    "delta_pct": 3.4482758620689653,
+    "verdict": "same"
+   },
+   "guardian: cpu_ms_per_min": {
+    "base": {
+     "median": 11.314048781276492,
+     "min": 10.851836881135748,
+     "max": 12.44118484640203
+    },
+    "head": {
+     "median": 11.573621221146976,
+     "min": 11.220433361957483,
+     "max": 11.828848447843315
+    },
+    "delta_pct": 2.2942489014193344,
+    "verdict": "same"
+   },
+   "guardian: wakeups_per_min": {
+    "base": {
+     "median": 407.918457100429,
+     "min": 407.915373876535,
+     "max": 419.91845183665237
+    },
+    "head": {
+     "median": 407.91583336638126,
+     "min": 407.91380509355895,
+     "max": 427.915087382829
+    },
+    "delta_pct": -0.0006432006206326463,
+    "verdict": "same"
+   },
+   "guardian: private_mb": {
+    "base": {
+     "median": 2.890625,
+     "min": 2.890625,
+     "max": 2.90625
+    },
+    "head": {
+     "median": 2.890625,
+     "min": 2.88671875,
+     "max": 2.8984375
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "guardian: threads": {
+    "base": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "head": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "key helper: cpu_ms_per_min": {
+    "base": {
+     "median": 0.9913921686158286,
+     "min": 0.8250400853818268,
+     "max": 1.005398404526124
+    },
+    "head": {
+     "median": 0.9890055973211019,
+     "min": 0.9853911639449656,
+     "max": 1.090574669926693
+    },
+    "delta_pct": -0.24072928658078288,
+    "verdict": "same"
+   },
+   "key helper: wakeups_per_min": {
+    "base": {
+     "median": 7.998401119616255,
+     "min": 7.998340664245784,
+     "max": 11.997670052475781
+    },
+    "head": {
+     "median": 7.998349673850613,
+     "min": 7.998309903795273,
+     "max": 11.997619272415765
+    },
+    "delta_pct": -0.0006432006206343881,
+    "verdict": "same"
+   },
+   "key helper: private_mb": {
+    "base": {
+     "median": 2.890625,
+     "min": 2.88671875,
+     "max": 2.89453125
+    },
+    "head": {
+     "median": 2.88671875,
+     "min": 2.8828125,
+     "max": 2.8984375
+    },
+    "delta_pct": -0.13513513513513514,
+    "verdict": "same"
+   },
+   "key helper: threads": {
+    "base": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "head": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   }
+  },
+  "low": {
+   "cpu_ms_per_min": {
+    "base": {
+     "median": 213.75038515957374,
+     "min": 211.1577671574977,
+     "max": 215.84357335606256
+    },
+    "head": {
+     "median": 221.29113926218946,
+     "min": 204.69817939831336,
+     "max": 233.70141152058937
+    },
+    "delta_pct": 3.5278318198052503,
+    "verdict": "same"
+   },
+   "wakeups_per_min": {
+    "base": {
+     "median": 3055.6898271112855,
+     "min": 3031.645115622758,
+     "max": 3113.6769041265834
+    },
+    "head": {
+     "median": 3083.6758439952773,
+     "min": 3069.6614572700737,
+     "max": 3105.596034419836
+    },
+    "delta_pct": 0.9158657608402813,
+    "verdict": "same"
+   },
+   "private_mb": {
+    "base": {
+     "median": 58.2890625,
+     "min": 57.859375,
+     "max": 58.53125
+    },
+    "head": {
+     "median": 57.9765625,
+     "min": 57.328125,
+     "max": 58.4375
+    },
+    "delta_pct": -0.5361211633829246,
+    "verdict": "same"
+   },
+   "working_set_mb": {
+    "base": {
+     "median": 91.41796875,
+     "min": 90.99609375,
+     "max": 92.01171875
+    },
+    "head": {
+     "median": 91.3828125,
+     "min": 90.4453125,
+     "max": 92.59765625
+    },
+    "delta_pct": -0.03845660812716318,
+    "verdict": "same"
+   },
+   "handles": {
+    "base": {
+     "median": 1121,
+     "min": 1121,
+     "max": 1121
+    },
+    "head": {
+     "median": 1123,
+     "min": 1119,
+     "max": 1123
+    },
+    "delta_pct": 0.17841213202497772,
+    "verdict": "same"
+   },
+   "threads": {
+    "base": {
+     "median": 38,
+     "min": 38,
+     "max": 38
+    },
+    "head": {
+     "median": 38,
+     "min": 38,
+     "max": 39
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "processes": {
+    "base": {
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    "head": {
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "gpu_ms_per_min": {
+    "base": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "head": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "gpu_mb": {
+    "base": {
+     "median": 22.375,
+     "min": 22.375,
+     "max": 22.375
+    },
+    "head": {
+     "median": 22.375,
+     "min": 22.375,
+     "max": 22.375
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "dock: cpu_ms_per_min": {
+    "base": {
+     "median": 199.6796293546674,
+     "min": 199.18518199245955,
+     "max": 205.54664876734827
+    },
+    "head": {
+     "median": 207.27421749758471,
+     "min": 192.14321312280939,
+     "max": 219.45478627731245
+    },
+    "delta_pct": 3.8033865384575263,
+    "verdict": "same"
+   },
+   "dock: wakeups_per_min": {
+    "base": {
+     "median": 2649.7310346351132,
+     "min": 2633.691700049586,
+     "max": 2715.718198974888
+    },
+    "head": {
+     "median": 2679.71830801146,
+     "min": 2657.706890366077,
+     "max": 2693.6496190363937
+    },
+    "delta_pct": 1.1317100862079112,
+    "verdict": "same"
+   },
+   "dock: private_mb": {
+    "base": {
+     "median": 52.51171875,
+     "min": 52.07421875,
+     "max": 52.734375
+    },
+    "head": {
+     "median": 52.203125,
+     "min": 51.54296875,
+     "max": 52.65234375
+    },
+    "delta_pct": -0.5876664435021944,
+    "verdict": "same"
+   },
+   "dock: threads": {
+    "base": {
+     "median": 28,
+     "min": 28,
+     "max": 28
+    },
+    "head": {
+     "median": 28,
+     "min": 28,
+     "max": 29
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "guardian: cpu_ms_per_min": {
+    "base": {
+     "median": 11.97258516503814,
+     "min": 10.296924588714294,
+     "max": 14.070755804906339
+    },
+    "head": {
+     "median": 14.016921764604742,
+     "min": 12.554966275503977,
+     "max": 14.246625243276917
+    },
+    "delta_pct": 17.075147692717117,
+    "verdict": "same"
+   },
+   "guardian: wakeups_per_min": {
+    "base": {
+     "median": 397.95870515169565,
+     "min": 397.9534155731721,
+     "max": 405.9587924761721
+    },
+    "head": {
+     "median": 411.9464153834425,
+     "min": 403.95753598381714,
+     "max": 411.9545669039969
+    },
+    "delta_pct": 3.514864746183894,
+    "verdict": "same"
+   },
+   "guardian: private_mb": {
+    "base": {
+     "median": 2.890625,
+     "min": 2.890625,
+     "max": 2.90625
+    },
+    "head": {
+     "median": 2.890625,
+     "min": 2.88671875,
+     "max": 2.8984375
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "guardian: threads": {
+    "base": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "head": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "key helper: cpu_ms_per_min": {
+    "base": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "head": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "key helper: wakeups_per_min": {
+    "base": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "head": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "key helper: private_mb": {
+    "base": {
+     "median": 2.890625,
+     "min": 2.88671875,
+     "max": 2.89453125
+    },
+    "head": {
+     "median": 2.88671875,
+     "min": 2.8828125,
+     "max": 2.8984375
+    },
+    "delta_pct": -0.13513513513513514,
+    "verdict": "same"
+   },
+   "key helper: threads": {
+    "base": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "head": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   }
+  },
+  "on": {
+   "cpu_ms_per_min": {
+    "base": {
+     "median": 235.99136129205675,
+     "min": 234.16213056291141,
+     "max": 238.83230259381887
+    },
+    "head": {
+     "median": 252.975155847061,
+     "min": 237.3017026982946,
+     "max": 265.5648195106232
+    },
+    "delta_pct": 7.19678655270162,
+    "verdict": "same"
+   },
+   "wakeups_per_min": {
+    "base": {
+     "median": 4099.575188353734,
+     "min": 4085.591114041305,
+     "max": 4159.601579495382
+    },
+    "head": {
+     "median": 4161.545323429794,
+     "min": 4119.618729286607,
+     "max": 4229.592267305436
+    },
+    "delta_pct": 1.511623332390814,
+    "verdict": "same"
+   },
+   "private_mb": {
+    "base": {
+     "median": 58.24609375,
+     "min": 57.5546875,
+     "max": 59.61328125
+    },
+    "head": {
+     "median": 58.0625,
+     "min": 57.33984375,
+     "max": 58.4375
+    },
+    "delta_pct": -0.31520354100999265,
+    "verdict": "same"
+   },
+   "working_set_mb": {
+    "base": {
+     "median": 78.6796875,
+     "min": 77.87109375,
+     "max": 80.51953125
+    },
+    "head": {
+     "median": 78.6328125,
+     "min": 78.05859375,
+     "max": 81.44921875
+    },
+    "delta_pct": -0.05957700327673518,
+    "verdict": "same"
+   },
+   "handles": {
+    "base": {
+     "median": 1121,
+     "min": 1121,
+     "max": 1122
+    },
+    "head": {
+     "median": 1123,
+     "min": 1119,
+     "max": 1123
+    },
+    "delta_pct": 0.17841213202497772,
+    "verdict": "same"
+   },
+   "threads": {
+    "base": {
+     "median": 38,
+     "min": 38,
+     "max": 38
+    },
+    "head": {
+     "median": 38,
+     "min": 38,
+     "max": 39
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "processes": {
+    "base": {
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    "head": {
+     "median": 3,
+     "min": 3,
+     "max": 3
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "gpu_ms_per_min": {
+    "base": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "head": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "gpu_mb": {
+    "base": {
+     "median": 22.375,
+     "min": 22.375,
+     "max": 22.375
+    },
+    "head": {
+     "median": 22.375,
+     "min": 22.375,
+     "max": 22.375
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "dock: cpu_ms_per_min": {
+    "base": {
+     "median": 224.99621413573544,
+     "min": 223.8601988538309,
+     "max": 228.23396342968562
+    },
+    "head": {
+     "median": 243.31901515913512,
+     "min": 224.42954835055306,
+     "max": 254.6936299535464
+    },
+    "delta_pct": 8.143604146310622,
+    "verdict": "same"
+   },
+   "dock: wakeups_per_min": {
+    "base": {
+     "median": 3693.6172550679744,
+     "min": 3677.6319425951833,
+     "max": 3757.640080707607
+    },
+    "head": {
+     "median": 3759.5892398116353,
+     "min": 3715.656116026464,
+     "max": 3823.631401932857
+    },
+    "delta_pct": 1.7861077688312557,
+    "verdict": "same"
+   },
+   "dock: private_mb": {
+    "base": {
+     "median": 52.46875,
+     "min": 51.7578125,
+     "max": 53.828125
+    },
+    "head": {
+     "median": 52.2890625,
+     "min": 51.5546875,
+     "max": 52.65234375
+    },
+    "delta_pct": -0.3424657534246575,
+    "verdict": "same"
+   },
+   "dock: threads": {
+    "base": {
+     "median": 28,
+     "min": 28,
+     "max": 28
+    },
+    "head": {
+     "median": 28,
+     "min": 28,
+     "max": 29
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "guardian: cpu_ms_per_min": {
+    "base": {
+     "median": 10.598339164133243,
+     "min": 10.301931709080513,
+     "max": 10.9951471563213
+    },
+    "head": {
+     "median": 10.871189557076761,
+     "min": 9.656140687925868,
+     "max": 12.872154347741537
+    },
+    "delta_pct": 2.5744636845261035,
+    "verdict": "same"
+   },
+   "guardian: wakeups_per_min": {
+    "base": {
+     "median": 405.95793328576,
+     "min": 401.96149878777493,
+     "max": 407.9591714461215
+    },
+    "head": {
+     "median": 403.96261326014303,
+     "min": 401.95608361815886,
+     "max": 405.96086537257844
+    },
+    "delta_pct": -0.4915090609185002,
+    "verdict": "same"
+   },
+   "guardian: private_mb": {
+    "base": {
+     "median": 2.890625,
+     "min": 2.890625,
+     "max": 2.90625
+    },
+    "head": {
+     "median": 2.890625,
+     "min": 2.88671875,
+     "max": 2.8984375
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "guardian: threads": {
+    "base": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "head": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "key helper: cpu_ms_per_min": {
+    "base": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "head": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "key helper: wakeups_per_min": {
+    "base": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "head": {
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   },
+   "key helper: private_mb": {
+    "base": {
+     "median": 2.890625,
+     "min": 2.88671875,
+     "max": 2.89453125
+    },
+    "head": {
+     "median": 2.88671875,
+     "min": 2.8828125,
+     "max": 2.8984375
+    },
+    "delta_pct": -0.13513513513513514,
+    "verdict": "same"
+   },
+   "key helper: threads": {
+    "base": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "head": {
+     "median": 5,
+     "min": 5,
+     "max": 5
+    },
+    "delta_pct": 0.0,
+    "verdict": "same"
+   }
+  }
+ }
+}
