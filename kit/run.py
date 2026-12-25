@@ -195,6 +195,10 @@ def main(args):
         templates[side], version = make_template(side, folders[side])
         result["sides"][side] = {"label": getattr(args, f"label_{side}"), "sha": getattr(args, f"sha_{side}"),
                                  "version": version}
+    print(subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Process | ? { $_.StartTime -and $_.SessionId -ne 0 } | Sort StartTime | % { $_.StartTime.ToString('HH:mm:ss') + ' ' + $_.Name }"], capture_output=True, text=True).stdout)
+    for icon in templates["base"].rglob("313e69dd3bcd04ac.png"):
+        print("removed", icon)
+        icon.unlink()
     for repeat, side in launch_order(args.repeats):
         run = one_run(side, repeat, folders[side], templates[side], scenarios)
         result["runs"].append(run)
